@@ -249,6 +249,7 @@
         #toastNotificacion[data-aviso="barra"] { bottom: calc(env(safe-area-inset-bottom, 0px) + 88px) !important; }
         #modalFiltroCuotas:not(.hidden) .mant-panel { animation: mantIn .22s cubic-bezier(.2,.9,.3,1.1); }
         @keyframes brilloTitila { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+        [data-item-id]:last-child { border-bottom-color: transparent !important; }
         .fila-restaurada { position: relative; isolation: isolate; }
         .fila-restaurada::before { content: ''; position: absolute; inset: -2px -10px; border-radius: 12px; background: rgba(45,212,191,.16); box-shadow: 0 0 18px 3px rgba(45,212,191,.55); z-index: -1; pointer-events: none; animation: brilloTitila .8s ease-in-out 4; }
         .tarjeta-restaurada { position: relative; isolation: isolate; }
@@ -477,21 +478,9 @@
                     <span class="menu-ico from-violet-500 to-indigo-700"><i class="fa-solid fa-code-compare"></i></span>
                     <span>Comparar</span>
                 </button>
-                <button onclick="accionMenu(() => cicloModoFecha())" class="menu-tile">
-                    <span class="menu-ico from-amber-500 to-yellow-700"><i class="fa-regular fa-calendar"></i></span>
-                    <span>Fecha</span>
-                </button>
                 <button onclick="accionMenu(() => guardarRespaldoNube(true))" class="menu-tile">
                     <span class="menu-ico from-sky-500 to-blue-700"><i class="fa-solid fa-cloud-arrow-up"></i></span>
                     <span>Respaldo nube</span>
-                </button>
-                <button onclick="accionMenu(() => respaldoDrive())" class="menu-tile">
-                    <span class="menu-ico from-green-500 to-emerald-700"><i class="fa-brands fa-google-drive"></i></span>
-                    <span>Respaldo Drive</span>
-                </button>
-                <button onclick="accionMenu(() => restaurarDrive())" class="menu-tile">
-                    <span class="menu-ico from-green-600 to-teal-800"><i class="fa-solid fa-cloud-arrow-down"></i></span>
-                    <span>Restaurar Drive</span>
                 </button>
                 <button onclick="accionMenu(() => confirmarVaciarMesActual())" class="menu-tile">
                     <span class="menu-ico from-red-500 to-rose-700"><i class="fa-solid fa-trash-can"></i></span>
@@ -500,10 +489,6 @@
                 <button onclick="accionMenu(() => irAMesActual())" class="menu-tile">
                     <span class="menu-ico from-violet-500 to-fuchsia-700"><i class="fa-solid fa-calendar-day"></i></span>
                     <span>Mes actual</span>
-                </button>
-                <button onclick="accionMenu(() => exportarCSV())" class="menu-tile">
-                    <span class="menu-ico from-green-500 to-emerald-700"><i class="fa-solid fa-file-csv"></i></span>
-                    <span>Excel/CSV</span>
                 </button>
                 <button onclick="accionMenu(() => abrirEstadisticas())" class="menu-tile">
                     <span class="menu-ico from-indigo-500 to-blue-700"><i class="fa-solid fa-chart-simple"></i></span>
@@ -929,7 +914,7 @@
                             }
                         }
 
-                        const prestadoTexto = item.montoPrestado ? `<span class="text-[10px] text-slate-500 font-mono ml-1">(${formatearMoneda(item.montoPrestado)})</span>` : '';
+                        const prestadoTexto = item.montoPrestado ? `<span class="block text-[10px] text-slate-500 font-mono leading-tight">Total ${formatearMoneda(item.montoPrestado)}</span>` : '';
                         const conceptoResaltado = resaltarTexto(item.concepto, busqueda);
                         const modoFecha = leerModoFecha();
                         const fTxt = item.fecha ? fmtFechaCorta(item.fecha) : '';
@@ -941,15 +926,17 @@
                             <div data-item-id="${item.id}" data-item-deudor="${d.id}" class="flex items-center justify-between py-2 border-b border-slate-700/40 text-sm">
                                 <div class="flex items-center gap-1.5 min-w-0 pr-2">
                                     ${d.modoCuentas ? `<button onclick="togglePagadoItem('${d.id}', '${item.id}')" class="p-0.5 transition ${item.pagado ? 'text-emerald-400' : 'text-slate-500 hover:text-emerald-400'}" title="${item.pagado ? 'Desmarcar pagada' : 'Marcar pagada'}"><i class="${item.pagado ? 'fa-solid' : 'fa-regular'} fa-circle-check text-[12px]"></i></button>` : ''}
-                                    <span class="font-bold truncate ${d.modoCuentas && item.pagado ? 'text-emerald-400 line-through' : 'text-slate-200'}">${conceptoResaltado}</span>
-                                    ${fechaDebajo}${fechaTocar}
-                                    ${prestadoTexto}
+                                    <div class="min-w-0">
+                                        <span class="block font-bold truncate ${d.modoCuentas && item.pagado ? 'text-emerald-400 line-through' : 'text-slate-200'}">${conceptoResaltado}</span>
+                                        ${fechaDebajo}${fechaTocar}
+                                    </div>
                                 </div>
                                 <div class="flex items-center gap-2 shrink-0">
-                                    <div class="flex items-center gap-1">
-                                        ${badgeCuota}${fechaCuota}
+                                    <div class="flex items-center gap-1">${badgeCuota}${fechaCuota}</div>
+                                    <div class="flex flex-col items-end">
+                                        <span class="font-mono font-bold ${item.esCuotaCero || item.esCuotaCompletada ? 'text-slate-500 line-through' : (d.modoCuentas && item.pagado ? 'text-emerald-400 line-through' : 'text-slate-200')}">${formatearMoneda(item.monto)}</span>
+                                        ${prestadoTexto}
                                     </div>
-                                    <span class="font-mono font-bold ${item.esCuotaCero || item.esCuotaCompletada ? 'text-slate-500 line-through' : (d.modoCuentas && item.pagado ? 'text-emerald-400 line-through' : 'text-slate-200')}">${formatearMoneda(item.monto)}</span>
                                     <button onclick="abrirModalItem('${d.id}', '${item.id}')" class="text-slate-500 hover:text-indigo-400 p-0.5 transition" title="Editar"><i class="fa-solid fa-pen text-[10px]"></i></button>
                                     <button onclick="eliminarItem('${d.id}', '${item.id}')" class="text-slate-500 hover:text-rose-400 p-0.5 transition" title="Eliminar"><i class="fa-solid fa-trash text-[10px]"></i></button>
                                 </div>
@@ -985,7 +972,7 @@
                             </div>
 
                             ${barraDeudor}
-                            <div class="pt-3 mt-3 border-t border-slate-700/80 flex items-center justify-between">
+                            <div class="pt-3 mt-0 border-t border-slate-700/80 flex items-center justify-between">
                                 <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">${cobradoDeudor > 0 && !d.pagado ? 'PENDIENTE' : 'TOTAL'} ${MESES_NOMBRES[mesActualIndex]} ${anioActual}</span>
                                 <span class="font-mono font-black text-lg ${d.pagado ? 'text-emerald-400 line-through' : 'text-indigo-300'}">${formatearMoneda(d.pagado ? subtotalDeudor : subtotalDeudor - cobradoDeudor)}</span>
                             </div>
@@ -4104,7 +4091,7 @@
         const ETIQ_MODO_FECHA = { debajo: 'Debajo del concepto', cuota: 'Junto a la cuota', tocar: 'Al tocar la deuda' };
         window.leerModoFecha = function () {
             const v = localStorage.getItem('deudores_modo_fecha');
-            return MODOS_FECHA.includes(v) ? v : 'tocar';
+            return 'debajo';
         };
         window.fmtFechaCorta = function (f) {
             const [y, m, d] = String(f).split('-');
