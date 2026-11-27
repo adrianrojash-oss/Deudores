@@ -249,6 +249,8 @@
         #toastNotificacion[data-aviso="barra"] { bottom: calc(env(safe-area-inset-bottom, 0px) + 88px) !important; }
         #modalFiltroCuotas:not(.hidden) .mant-panel { animation: mantIn .22s cubic-bezier(.2,.9,.3,1.1); }
         @keyframes brilloTitila { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+        [data-item-deudor] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+        .item-arrastrando { position: relative; z-index: 40; background: rgba(51,65,85,.97); border-radius: 12px; box-shadow: 0 12px 28px -4px rgba(0,0,0,.6); border-color: transparent !important; transition: none !important; }
         [data-item-id]:last-child { border-bottom-color: transparent !important; }
         .fila-restaurada { position: relative; isolation: isolate; }
         .fila-restaurada::before { content: ''; position: absolute; inset: -2px -10px; border-radius: 12px; background: rgba(45,212,191,.16); box-shadow: 0 0 18px 3px rgba(45,212,191,.55); z-index: -1; pointer-events: none; animation: brilloTitila .8s ease-in-out 4; }
@@ -926,6 +928,7 @@
                             <div data-item-id="${item.id}" data-item-deudor="${d.id}" class="flex items-center justify-between py-2 border-b border-slate-700/40 text-sm">
                                 <div class="flex items-center gap-1.5 min-w-0 pr-2">
                                     ${d.modoCuentas ? `<button onclick="togglePagadoItem('${d.id}', '${item.id}')" class="p-0.5 transition ${item.pagado ? 'text-emerald-400' : 'text-slate-500 hover:text-emerald-400'}" title="${item.pagado ? 'Desmarcar pagada' : 'Marcar pagada'}"><i class="${item.pagado ? 'fa-solid' : 'fa-regular'} fa-circle-check text-[12px]"></i></button>` : ''}
+                                    ${window.ordenando === d.id ? '<span class="asa-orden shrink-0 w-7 h-8 -ml-1 flex items-center justify-center text-amber-300 cursor-grab" style="touch-action:none" title="Arrastra para mover"><i class="fa-solid fa-grip-vertical"></i></span>' : ''}
                                     <div class="min-w-0">
                                         <span class="block font-bold truncate ${d.modoCuentas && item.pagado ? 'text-emerald-400 line-through' : 'text-slate-200'}">${conceptoResaltado}</span>
                                         ${fechaDebajo}${fechaTocar}
@@ -966,6 +969,7 @@
                             <div id="detalleDeudor-${d.id}" class="${window.deudoresAbiertos.has(d.id) ? '' : 'hidden'} ${window.deudoresAbiertos.has(d.id) && window.ultimoToggle === d.id ? 'detalle-abre' : ''} pt-2">
                             <div>
                                 ${window.deudoresAbiertos.has(d.id) ? filaFijadosDeudor(d) : ''}
+                                ${window.ordenando === d.id ? window.barraOrdenar(d.id) : ''}
                                 <div class="space-y-0.5">
                                     ${itemsHtml || '<p class="text-slate-500 text-xs py-2 italic text-center">Sin gastos ni cuentas.</p>'}
                                 </div>
@@ -3155,6 +3159,7 @@
         const ACCIONES_DEUDOR = [
             { k: 'estimacion', icon: 'fa-chart-pie', label: () => 'Estimación', color: 'text-indigo-300', fuerte: 'bg-indigo-500 hover:bg-indigo-400 text-white', fn: id => `abrirEstimacion('${id}')` },
             { k: 'agregar',   icon: 'fa-plus',              label: () => 'Agregar gasto',                              color: 'text-indigo-300',  fuerte: 'bg-indigo-600 hover:bg-indigo-500 text-white', fn: id => `abrirModalItem('${id}')` },
+            { k: 'ordenar',   icon: 'fa-arrows-up-down',    label: d => window.ordenando === d.id ? 'Terminar de ordenar' : 'Ordenar deudas', color: 'text-amber-300', fuerte: 'bg-amber-600 hover:bg-amber-500 text-white', fn: id => `toggleOrdenar('${id}')` },
             { k: 'pagado',    icon: 'fa-check',             label: d => d.pagado ? 'Desmarcar pagado' : 'Marcar como pagado', color: 'text-emerald-400', fuerte: 'bg-emerald-600 hover:bg-emerald-500 text-white', fn: id => `togglePagadoDeudor('${id}')` },
             { k: 'modo',      icon: 'fa-list-check',        label: d => d.modoCuentas ? 'Desactivar marcado por cuenta' : 'Activar marcado por cuenta', color: 'text-indigo-300', fuerte: 'bg-slate-600 hover:bg-slate-500 text-white', fn: id => `toggleModoCuentas('${id}')` },
             { k: 'copiar',    icon: 'fa-copy',              label: () => 'Copiar resumen',                             color: 'text-green-400',   fuerte: 'bg-green-600 hover:bg-green-500 text-white', fn: id => `exportarWhatsAppDeudor('${id}')` },
@@ -3537,26 +3542,138 @@
             m.classList.remove('hidden'); m.classList.add('flex');
         };
 
+        // ===== Ordenar deudas: mantener presionada una deuda y arrastrar (o desde "Ordenar deudas" en los tres puntos) =====
+        window.ordenando = null;
+        window.barraOrdenar = function (id) {
+            return `<div class="flex items-center justify-between gap-2 mb-2 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30">
+                <span class="text-[11px] text-amber-200"><i class="fa-solid fa-grip-vertical mr-1"></i>Arrastra para ordenar</span>
+                <button onclick="event.stopPropagation(); toggleOrdenar('${id}')" class="bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-semibold px-3 py-1 rounded-md transition active:scale-95">Listo</button>
+            </div>`;
+        };
+        window.toggleOrdenar = function (id) {
+            window.ordenando = window.ordenando === id ? null : id;
+            window.menuAbierto = null;
+            if (window.ordenando) {
+                window.deudoresAbiertos.add(id);
+                mostrarToast('Arrastra el ícono para mover las deudas', { deshacer: false });
+            }
+            renderizar();
+        };
+
         (function () {
-            let timer = null, x0 = 0, y0 = 0, suprimir = false;
+            const HOLD = 450;
+            let timer = null, fila = null, x0 = 0, y0 = 0, arrastrando = false, grabY = 0, ultY = 0;
+            let suprimir = false, ultToque = 0, scrollInt = null;
+
+            const filaDe = t => {
+                const f = t.closest && t.closest('[data-item-id][data-item-deudor]');
+                if (!f || !f.parentElement || !f.parentElement.classList.contains('space-y-0.5')) return null;
+                return f;
+            };
             const cancelar = () => { clearTimeout(timer); timer = null; };
+
+            function ajustar(y) {
+                // 1) ver si hay que cambiar de lugar con las vecinas
+                const r = fila.getBoundingClientRect();
+                const centro = (y - grabY) + r.height / 2;
+                let prev = fila.previousElementSibling;
+                while (prev && prev.matches('[data-item-id]')) {
+                    const pr = prev.getBoundingClientRect();
+                    if (centro < pr.top + pr.height / 2) { fila.parentElement.insertBefore(fila, prev); prev = fila.previousElementSibling; }
+                    else break;
+                }
+                let sig = fila.nextElementSibling;
+                while (sig && sig.matches('[data-item-id]')) {
+                    const sr = sig.getBoundingClientRect();
+                    if (centro > sr.top + sr.height / 2) { fila.parentElement.insertBefore(fila, sig.nextSibling); sig = fila.nextElementSibling; }
+                    else break;
+                }
+                // 2) que la fila siga al dedo
+                fila.style.transform = '';
+                const top = fila.getBoundingClientRect().top;
+                fila.style.transform = `translateY(${y - grabY - top}px)`;
+            }
+
+            function iniciar(y) {
+                if (!fila) return;
+                arrastrando = true;
+                cancelar();
+                if (navigator.vibrate) navigator.vibrate(15);
+                grabY = y - fila.getBoundingClientRect().top;
+                fila.classList.add('item-arrastrando');
+                ultY = y;
+                clearInterval(scrollInt);
+                scrollInt = setInterval(() => {
+                    if (!arrastrando) return;
+                    let paso = 0;
+                    if (ultY < 90) paso = -10; else if (ultY > window.innerHeight - 130) paso = 10;
+                    if (paso) { window.scrollBy(0, paso); ajustar(ultY); }
+                }, 16);
+                ajustar(y);
+            }
+
+            function terminar() {
+                clearInterval(scrollInt); scrollInt = null;
+                if (!arrastrando || !fila) { arrastrando = false; return; }
+                arrastrando = false;
+                suprimir = true; setTimeout(() => { suprimir = false; }, 350);
+                const cont = fila.parentElement;
+                const dId = fila.dataset.itemDeudor;
+                fila.classList.remove('item-arrastrando');
+                fila.style.transform = '';
+                const ids = [...cont.children].filter(el => el.matches('[data-item-id]')).map(el => el.dataset.itemId);
+                fila = null;
+                const d = datosDeudores.find(x => String(x.id) === String(dId));
+                if (!d) { renderizar(); return; }
+                const pos = [];
+                d.items.forEach((it, i) => { if (ids.includes(String(it.id))) pos.push(i); });
+                const nuevos = ids.map(id => d.items.find(it => String(it.id) === id)).filter(Boolean);
+                if (nuevos.length !== pos.length) { renderizar(); return; }
+                const antes = pos.map(i => d.items[i].id).join(',');
+                const despues = nuevos.map(it => it.id).join(',');
+                if (antes === despues) { renderizar(); return; }
+                pos.forEach((p, k) => { d.items[p] = nuevos[k]; });
+                guardarDatos();
+            }
+
+            function empezarToque(t, x, y) {
+                const f = filaDe(t);
+                if (!f || t.closest('button, input, select, textarea, a')) return;
+                fila = f; x0 = x; y0 = y; suprimir = false;
+                if (t.closest('.asa-orden')) { iniciar(y); return; }
+                clearTimeout(timer);
+                timer = setTimeout(() => iniciar(y), HOLD);
+            }
+
+            // Táctil
             document.addEventListener('touchstart', e => {
-                suprimir = false;
-                const fila = e.target.closest('[data-item-id]');
-                if (!fila || e.target.closest('button, input, select, textarea, a')) return;
-                const dId = fila.dataset.itemDeudor, iId = fila.dataset.itemId;
-                x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
-                timer = setTimeout(() => {
-                    suprimir = true;
-                    if (navigator.vibrate) navigator.vibrate(12);
-                    abrirGasto(dId, iId);
-                }, 450);
+                ultToque = Date.now();
+                const p = e.touches[0];
+                empezarToque(e.target, p.clientX, p.clientY);
             }, { passive: true });
             document.addEventListener('touchmove', e => {
-                if (timer && (Math.abs(e.touches[0].clientX - x0) > 10 || Math.abs(e.touches[0].clientY - y0) > 10)) cancelar();
-            }, { passive: true });
-            document.addEventListener('touchend', cancelar, { passive: true });
-            document.addEventListener('touchcancel', cancelar, { passive: true });
+                const p = e.touches[0];
+                if (arrastrando) { e.preventDefault(); ultY = p.clientY; ajustar(p.clientY); return; }
+                if (timer && (Math.abs(p.clientX - x0) > 10 || Math.abs(p.clientY - y0) > 10)) cancelar();
+            }, { passive: false });
+            const finToque = () => { ultToque = Date.now(); cancelar(); terminar(); };
+            document.addEventListener('touchend', finToque, { passive: true });
+            document.addEventListener('touchcancel', finToque, { passive: true });
+
+            // Mouse (computador)
+            document.addEventListener('mousedown', e => {
+                if (Date.now() - ultToque < 700 || e.button !== 0) return;
+                empezarToque(e.target, e.clientX, e.clientY);
+            });
+            document.addEventListener('mousemove', e => {
+                if (arrastrando) { ultY = e.clientY; ajustar(e.clientY); return; }
+                if (timer && (Math.abs(e.clientX - x0) > 10 || Math.abs(e.clientY - y0) > 10)) cancelar();
+            });
+            document.addEventListener('mouseup', () => { if (Date.now() - ultToque < 700) return; cancelar(); terminar(); });
+
+            // Sin menú contextual del sistema al mantener presionado
+            document.addEventListener('contextmenu', e => { if (filaDe(e.target)) e.preventDefault(); });
+            // Que soltar la fila no active ningún clic
             document.addEventListener('click', e => {
                 if (!suprimir) return;
                 suprimir = false;
