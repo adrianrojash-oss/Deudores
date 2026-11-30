@@ -11,6 +11,7 @@
             theme: {
                 extend: {
                     colors: {
+                        indigo: {50: 'rgb(var(--ac-50) / <alpha-value>)', 100: 'rgb(var(--ac-100) / <alpha-value>)', 200: 'rgb(var(--ac-200) / <alpha-value>)', 300: 'rgb(var(--ac-300) / <alpha-value>)', 400: 'rgb(var(--ac-400) / <alpha-value>)', 500: 'rgb(var(--ac-500) / <alpha-value>)', 600: 'rgb(var(--ac-600) / <alpha-value>)', 700: 'rgb(var(--ac-700) / <alpha-value>)', 800: 'rgb(var(--ac-800) / <alpha-value>)', 900: 'rgb(var(--ac-900) / <alpha-value>)', 950: 'rgb(var(--ac-950) / <alpha-value>)'},
                         brand: {
                             50: '#f5f3ff',
                             100: '#ede9fe',
@@ -23,6 +24,24 @@
                 }
             }
         }
+    </script>
+    <script>
+        // Temas de color: reemplazan la escala "indigo" de toda la página
+        window.TEMAS_COLOR = {
+            indigo:  { n: 'Índigo',    v: ['238 242 255','224 231 255','199 210 254','165 180 252','129 140 248','99 102 241','79 70 229','67 56 202','55 48 163','49 46 129','30 27 75'] },
+            violet:  { n: 'Violeta',   v: ['245 243 255','237 233 254','221 214 254','196 181 253','167 139 250','139 92 246','124 58 237','109 40 217','91 33 182','76 29 149','46 16 101'] },
+            rose:    { n: 'Rosa',      v: ['255 241 242','255 228 230','254 205 211','253 164 175','251 113 133','244 63 94','225 29 72','190 18 60','159 18 57','136 19 55','76 5 25'] },
+            emerald: { n: 'Esmeralda', v: ['236 253 245','209 250 229','167 243 208','110 231 183','52 211 153','16 185 129','5 150 105','4 120 87','6 95 70','6 78 59','2 44 34'] },
+            sky:     { n: 'Cielo',     v: ['240 249 255','224 242 254','186 230 253','125 211 252','56 189 248','14 165 233','2 132 199','3 105 161','7 89 133','12 74 110','8 47 73'] },
+            amber:   { n: 'Ámbar',     v: ['255 251 235','254 243 199','253 230 138','252 211 77','251 191 36','245 158 11','217 119 6','180 83 9','146 64 14','120 53 15','69 26 3'] }
+        };
+        window.aplicarTemaColor = function (id) {
+            var t = window.TEMAS_COLOR[id] || window.TEMAS_COLOR.indigo;
+            var st = document.documentElement.style;
+            ['50','100','200','300','400','500','600','700','800','900','950'].forEach(function (k, i) { st.setProperty('--ac-' + k, t.v[i]); });
+            window.temaColorActual = window.TEMAS_COLOR[id] ? id : 'indigo';
+        };
+        try { window.aplicarTemaColor(localStorage.getItem('deudores_tema_color') || 'indigo'); } catch (e) { window.aplicarTemaColor('indigo'); }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -91,14 +110,14 @@
         .dock-fab {
             width: 46px; height: 46px; border-radius: 9999px; color: #fff; font-size: 18px;
             display: flex; align-items: center; justify-content: center;
-            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            background: linear-gradient(135deg, rgb(var(--ac-500)) 0%, rgb(var(--ac-600)) 100%);
             border: 3px solid #0f172a;
-            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.6), 0 0 0 1px rgba(255,255,255,.12) inset;
+            box-shadow: 0 10px 25px -5px rgb(var(--ac-500) / 0.6), 0 0 0 1px rgba(255,255,255,.12) inset;
             transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
             -webkit-tap-highlight-color: transparent;
         }
         .modo-claro .dock-fab { border-color:#f1f5f9; }
-        .dock-fab:hover { box-shadow: 0 14px 30px -5px rgba(79, 70, 229, 0.75); }
+        .dock-fab:hover { box-shadow: 0 14px 30px -5px rgb(var(--ac-600) / 0.75); }
         .dock-fab:active { transform: scale(0.88); }
         .dock-fab i { transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
         .dock-fab.is-open i { transform: rotate(135deg); }
@@ -147,9 +166,9 @@
         .mes-entra-izq { animation: mesEntraIzq .34s cubic-bezier(.32,.72,0,1); }
         @media (prefers-reduced-motion: reduce) { .mes-entra-der, .mes-entra-izq { animation: none; } }
         .tab-est { padding: 6px 4px; border-radius: 8px; font-size: 11px; font-weight: 600; color: #94a3b8; transition: all .2s; }
-        .tab-est.is-on { background: #6366f1; color: #fff; box-shadow: 0 4px 10px -3px rgba(129,140,248,.55); }
+        .tab-est.is-on { background: rgb(var(--ac-500)); color: #fff; box-shadow: 0 4px 10px -3px rgb(var(--ac-400) / .55); }
         .btn-mini { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:8px; background:rgba(15,23,42,.6); border:1px solid #334155; color:#94a3b8; font-size:12px; transition:all .15s; }
-        .btn-mini:hover { color:#e2e8f0; border-color:#6366f1; }
+        .btn-mini:hover { color:#e2e8f0; border-color:rgb(var(--ac-500)); }
         .btn-mini:active { transform:scale(.92); }
         .btn-wa { color:#4ade80; }
 
@@ -169,13 +188,13 @@
         .modo-claro input, .modo-claro select, .modo-claro textarea { color:#0f172a !important; }
         .modo-claro input::placeholder { color:#94a3b8; }
         .modo-claro h1.text-white, .modo-claro h3.text-white, .modo-claro h3.text-white.uppercase { color:#0f172a !important; }
-        .modo-claro .text-indigo-300, .modo-claro .text-indigo-400 { color:#6d28d9 !important; }
+        .modo-claro .text-indigo-300, .modo-claro .text-indigo-400 { color:rgb(var(--ac-700)) !important; }
         .modo-claro .text-emerald-400 { color:#059669 !important; }
         .modo-claro .text-rose-300, .modo-claro .text-rose-400 { color:#e11d48 !important; }
         .modo-claro .text-amber-300 { color:#b45309 !important; }
         .modo-claro .text-teal-300 { color:#0f766e !important; }
         .modo-claro .text-green-400 { color:#16a34a !important; }
-        .modo-claro [class*="bg-indigo-950"] { background-color:#f3e8ff !important; }
+        .modo-claro [class*="bg-indigo-950"] { background-color:rgb(var(--ac-100)) !important; }
         .modo-claro [class*="bg-emerald-950/10"] { background-color:#ecfdf5 !important; }
         .modo-claro [class*="bg-emerald-950"] { background-color:#d1fae5 !important; }
         .modo-claro [class*="bg-amber-950"] { background-color:#fef3c7 !important; }
@@ -196,7 +215,7 @@
         .detalle-cierra { transform-origin: top center; animation: detalleCierra .08s ease-in forwards; }
         @media (prefers-reduced-motion: reduce) { .detalle-abre, .detalle-cierra { animation: none; } }
         /* ===== Buscador: texto siempre visible ===== */
-        #inputBuscar { color: #e2e8f0 !important; -webkit-text-fill-color: #e2e8f0; background-color: #0f172a !important; caret-color: #a5b4fc; }
+        #inputBuscar { color: #e2e8f0 !important; -webkit-text-fill-color: #e2e8f0; background-color: #0f172a !important; caret-color: rgb(var(--ac-300)); }
         .modo-claro #inputBuscar { color: #0f172a !important; -webkit-text-fill-color: #0f172a; background-color: #f8fafc !important; }
         body.buscando #pillMes { display: none !important; }
         html.bloqueo-scroll, body.bloqueo-scroll { overflow: hidden; }
@@ -223,8 +242,54 @@
         }
         .modo-claro #modalSeleccionarMes { background-color: rgba(15, 23, 42, .6) !important; }
         /* Barra: el + queda exactamente al centro (Inicio, Buscar | + | Meses) */
-        #dockNav .dock { display: grid !important; grid-template-columns: 1fr 1fr 64px 1fr 1fr; align-items: center; justify-items: center; }
+        #dockNav .dock { display: grid !important; grid-template-columns: 1fr 1fr 64px 1fr 1fr; grid-auto-flow: row dense; align-items: center; justify-items: center; }
         #dockNav .dock-center { grid-column: 3; }
+
+        /* ===== ESTILOS DE MENÚ INFERIOR (se eligen desde el menú +) ===== */
+        .dock[data-dock] { --dock-solid: #1e293b; --dock-acc: rgb(var(--ac-400)); }
+        .modo-claro .dock[data-dock] { --dock-solid: rgb(var(--ac-50)); }
+        .dock[data-dock]:not([data-dock="0"]) { background: rgba(15,23,42,.72) !important; border-color: rgb(var(--ac-400) / .22) !important; border-radius: 9999px !important; box-shadow: 0 10px 30px -8px rgba(0,0,0,.6) !important; transition: background .3s, border-color .3s, box-shadow .3s; }
+        .dock[data-dock]:not([data-dock="0"]) .dock-item { color: #94a3b8; }
+        .dock[data-dock]:not([data-dock="0"]) .dock-item.is-active { color: rgb(var(--ac-50)); }
+        .dock[data-dock]:not([data-dock="0"]) .dock-fab { background: linear-gradient(135deg, rgb(var(--ac-500)) 0%, rgb(var(--ac-600)) 100%); border-color: var(--dock-solid); box-shadow: 0 8px 22px -6px rgb(var(--ac-500) / .65), 0 0 0 1px rgba(255,255,255,.14) inset; }
+        .modo-claro .dock[data-dock]:not([data-dock="0"]) { background: rgb(var(--ac-50) / .9) !important; border-color: rgb(var(--ac-500) / .35) !important; }
+        .modo-claro .dock[data-dock]:not([data-dock="0"]) .dock-item { color: rgb(var(--ac-600)); }
+        .modo-claro .dock[data-dock]:not([data-dock="0"]) .dock-item.is-active { color: rgb(var(--ac-800)); }
+        .modo-claro .dock[data-dock="3"] .dock-item.is-active, .modo-claro .dock[data-dock="6"] .dock-item.is-active { color: #fff; }
+
+        /* 1 · Cristal líquido */
+        .dock[data-dock="1"] { background: rgba(255,255,255,.07) !important; border-color: rgba(255,255,255,.2) !important; -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); }
+        .dock[data-dock="1"] .dock-item.is-active .dock-ico { width: 60px; border-radius: 9999px; border: 1px solid rgba(255,255,255,.28); background: radial-gradient(120% 140% at 30% 15%, rgba(255,255,255,.38), rgb(var(--ac-400) / .16) 55%, rgba(255,255,255,.06)); box-shadow: inset 0 1px 1px rgba(255,255,255,.55), inset 0 -6px 12px rgb(var(--ac-400) / .18), 0 6px 18px -4px rgb(var(--ac-500) / .45); }
+
+        /* 2 · Lente neón oscuro */
+        .dock[data-dock="2"] .dock-item.is-active .dock-ico { width: 58px; border-radius: 9999px; border: 1px solid rgb(var(--ac-400) / .55); background: linear-gradient(160deg, rgb(var(--ac-500) / .28), rgb(var(--ac-900) / .4)); box-shadow: 0 0 0 3px rgb(var(--ac-500) / .08), 0 0 22px -2px rgb(var(--ac-500) / .55), inset 0 1px 0 rgba(255,255,255,.25); }
+
+        /* 3 · Rebote */
+        .dock[data-dock="3"] .dock-ico { transition: transform .55s cubic-bezier(.34,1.8,.5,1), background .3s, box-shadow .3s; }
+        .dock[data-dock="3"] .dock-item.is-active .dock-ico { width: 46px; border-radius: 9999px; transform: translateY(-34px) scale(1.05); border: 1px solid rgb(var(--ac-400) / .55); background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), rgb(var(--ac-500) / .38) 60%, rgb(var(--ac-900) / .65)); box-shadow: 0 10px 24px -6px rgb(var(--ac-500) / .6), inset 0 1px 1px rgba(255,255,255,.45); color: #fff; }
+        .dock[data-dock="3"] .dock-item.is-active::after { content: ''; position: absolute; bottom: -2px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: rgb(var(--ac-400)); box-shadow: 0 0 8px rgb(var(--ac-500)); }
+
+        /* 4 · Onda neón */
+        .dock[data-dock="4"] { background: var(--dock-solid) !important; -webkit-backdrop-filter: none; backdrop-filter: none; border: 2px solid rgb(var(--ac-400)) !important; box-shadow: 0 0 14px rgb(var(--ac-400) / .55), 0 0 34px rgb(var(--ac-400) / .25), inset 0 0 14px rgb(var(--ac-400) / .18) !important; }
+        .dock[data-dock="4"] .dock-item.is-active { color: rgb(var(--ac-400)); }
+        .dock[data-dock="4"] .dock-item.is-active .dock-ico { transform: translateY(-10px); filter: drop-shadow(0 0 6px rgb(var(--ac-400) / .8)); }
+        .dock[data-dock="4"] .dock-item.is-active::before { content: ''; position: absolute; left: 50%; top: -24px; width: 60px; height: 16px; margin-left: -30px; border: 2px solid rgb(var(--ac-400)); border-bottom: 0; border-radius: 30px 30px 0 0; background: var(--dock-solid); box-shadow: 0 -4px 12px -2px rgb(var(--ac-400) / .6); }
+        .dock[data-dock="4"] .dock-item.is-active::after { content: ''; position: absolute; left: 50%; top: -11px; width: 56px; height: 5px; margin-left: -28px; background: var(--dock-solid); }
+
+        /* 5 · Foco */
+        .dock[data-dock="5"] .dock-ico { position: relative; z-index: 1; }
+        .dock[data-dock="5"] .dock-item.is-active::before { content: ''; position: absolute; left: 50%; top: -8px; width: 92px; height: calc(100% + 16px); margin-left: -46px; background: linear-gradient(to bottom, rgb(var(--ac-400) / .45), rgb(var(--ac-400) / 0) 95%); clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%); pointer-events: none; }
+        .dock[data-dock="5"] .dock-item.is-active::after { content: ''; position: absolute; left: 50%; top: -9px; width: 26px; height: 3px; margin-left: -13px; border-radius: 0 0 4px 4px; background: rgb(var(--ac-400)); box-shadow: 0 0 12px 2px rgb(var(--ac-400) / .7); }
+
+        /* 6 · Botón flotante */
+        .dock[data-dock="6"] { background: var(--dock-solid) !important; }
+        .dock[data-dock="6"] .dock-ico { transition: transform .5s cubic-bezier(.34,1.56,.64,1), background .3s, box-shadow .3s; }
+        .dock[data-dock="6"] .dock-item.is-active .dock-ico { width: 48px; height: 48px; margin: -1px 0; border-radius: 9999px; transform: translateY(-26px); color: #fff; border: 4px solid var(--dock-solid); background: linear-gradient(145deg, rgb(var(--ac-400)), rgb(var(--ac-600))); box-shadow: 0 8px 22px -4px rgb(var(--ac-500) / .75), inset 0 1px 1px rgba(255,255,255,.4); }
+
+        /* Vista previa dentro del selector */
+        .dock-prev { position: relative; height: 76px; padding-top: 28px; pointer-events: none; }
+        .dock-prev > div { width: 142.8%; transform: scale(.7); transform-origin: 0 0; }
+        .dock-prev .dock { display: grid !important; grid-auto-flow: row dense; grid-template-columns: 1fr 1fr 64px 1fr 1fr; align-items: center; justify-items: center; max-width: none !important; margin: 0 !important; }
         #modalListaDeudores:not(.hidden) { animation: calFondoEntra .3s ease-out; }
         #modalListaDeudores:not(.hidden) > div { animation: calSube .38s cubic-bezier(.32,.72,0,1); }
         /* Burbujas del menú de deudor */
@@ -256,7 +321,22 @@
         .fila-restaurada::before { content: ''; position: absolute; inset: -2px -10px; border-radius: 12px; background: rgba(45,212,191,.16); box-shadow: 0 0 18px 3px rgba(45,212,191,.55); z-index: -1; pointer-events: none; animation: brilloTitila .8s ease-in-out 4; }
         .tarjeta-restaurada { position: relative; isolation: isolate; }
         .tarjeta-restaurada::before { content: ''; position: absolute; inset: -3px; border-radius: 16px; background: rgba(45,212,191,.10); box-shadow: 0 0 14px 2px rgba(45,212,191,.5); z-index: -1; pointer-events: none; animation: brilloTitila .8s ease-in-out 4; }
-    </style>
+    
+        :root { --ac-50: 238 242 255; --ac-100: 224 231 255; --ac-200: 199 210 254; --ac-300: 165 180 252; --ac-400: 129 140 248; --ac-500: 99 102 241; --ac-600: 79 70 229; --ac-700: 67 56 202; --ac-800: 55 48 163; --ac-900: 49 46 129; --ac-950: 30 27 75; }
+
+        /* ===== Editar orden del menú ===== */
+        @keyframes menuTiembla { from { transform: rotate(-1.8deg); } to { transform: rotate(1.8deg); } }
+        .editando-menu #menuSheet .menu-tile, .editando-menu #dockNav .dock-item { touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; animation: menuTiembla .28s ease-in-out infinite alternate; }
+        .editando-menu #menuSheet .menu-tile:nth-child(even), .editando-menu #dockNav .dock-item:nth-child(even) { animation-direction: alternate-reverse; }
+        .ord-arrastrando { animation: none !important; z-index: 60 !important; position: relative; transition: none !important; filter: drop-shadow(0 10px 14px rgba(0,0,0,.55)); opacity: .96; }
+        .menu-tile { position: relative; }
+        .badge-edit { display: none; position: absolute; top: -4px; right: 2px; width: 18px; height: 18px; border-radius: 9999px; align-items: center; justify-content: center; font-size: 9px; color: #fff; z-index: 6; box-shadow: 0 2px 6px rgba(0,0,0,.5); cursor: pointer; }
+        .editando-menu .badge-edit { display: flex; }
+        .badge-edit.quitar { background: #ef4444; }
+        .badge-edit.agregar { background: #10b981; }
+        body.dock-lleno .badge-edit.agregar { opacity: .3; }
+        @media (prefers-reduced-motion: reduce) { .editando-menu #menuSheet .menu-tile, .editando-menu #dockNav .dock-item { animation: none; } }
+</style>
     <script>if(localStorage.getItem("deudores_tema")==="claro")document.documentElement.classList.add("modo-claro");</script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Crect x='12' y='20' width='40' height='26' rx='6' fill='%23e0e7ff'/%3E%3Crect x='12' y='16' width='30' height='8' rx='4' fill='%23c7d2fe'/%3E%3Ccircle cx='44' cy='33' r='3.5' fill='%234f46e5'/%3E%3C/svg%3E">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -382,23 +462,28 @@
                 </div>
             </div>
 
-            <div id="barraMarcado" class="bg-slate-800/50 border border-slate-700/60 rounded-2xl p-3 flex flex-col gap-2.5">
+            <div id="barraMarcado" class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-3.5 flex flex-col gap-3 shadow-lg shadow-black/20">
                 <div class="flex items-center justify-between gap-3">
-                    <div class="flex items-baseline gap-1.5 text-xs">
-                        <span id="cntMarcados" class="font-mono font-bold text-base text-emerald-400">0</span>
-                        <span class="text-slate-400">pagados</span>
-                        <span class="text-slate-600 mx-1">·</span>
-                        <span id="cntDesmarcados" class="font-mono font-bold text-base text-slate-300">0</span>
-                        <span class="text-slate-400">pendientes</span>
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 shrink-0 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <div class="flex items-baseline gap-1.5 text-xs flex-wrap min-w-0">
+                            <span id="cntMarcados" class="font-mono font-bold text-xl leading-none text-indigo-300">0</span>
+                            <span class="text-slate-400">pagados</span>
+                            <span class="text-slate-600 mx-0.5">·</span>
+                            <span id="cntDesmarcados" class="font-mono font-bold text-xl leading-none text-slate-200">0</span>
+                            <span class="text-slate-400">pendientes</span>
+                        </div>
                     </div>
-                    <span id="pctMarcados" class="font-mono text-[11px] text-slate-400">0%</span>
+                    <span id="pctMarcados" class="shrink-0 font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300">0%</span>
                 </div>
-                <div class="h-1.5 rounded-full bg-slate-900 overflow-hidden">
-                    <div id="barraMarcadosProg" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width:0%"></div>
+                <div class="h-2 rounded-full bg-slate-900/80 overflow-hidden">
+                    <div id="barraMarcadosProg" class="h-full rounded-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-400 shadow-[0_0_10px_rgb(var(--ac-500)/0.55)] transition-all duration-500" style="width:0%"></div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <button onclick="marcarTodos(true)" class="flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 active:scale-[0.98] transition"><i class="fa-solid fa-check-double"></i> Marcar todos</button>
-                    <button onclick="marcarTodos(false)" class="flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold bg-slate-700/40 border border-slate-600/60 text-slate-300 hover:bg-slate-700/70 active:scale-[0.98] transition"><i class="fa-solid fa-rotate-left"></i> Desmarcar todos</button>
+                    <button onclick="marcarTodos(true)" class="flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-br from-indigo-500 to-indigo-700 border border-indigo-400/30 shadow-md shadow-indigo-950/40 hover:brightness-110 active:scale-[0.97] transition"><i class="fa-solid fa-check-double"></i> Marcar todos</button>
+                    <button onclick="marcarTodos(false)" class="flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold bg-slate-900/50 border border-slate-600/60 text-slate-300 hover:bg-slate-700/60 hover:text-white active:scale-[0.97] transition"><i class="fa-solid fa-rotate-left"></i> Desmarcar todos</button>
                 </div>
             </div>
             <div id="resumenBusqueda" class="hidden text-[11px] text-slate-400 px-1"></div>
@@ -426,16 +511,25 @@
     <div id="menuSheetOverlay" onclick="cerrarMenuAnimado()" class="menu-overlay fixed inset-0 z-[41] bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
 
     <section id="menuSheet" role="dialog" aria-label="Acciones rápidas" aria-hidden="true" class="menu-sheet fixed left-0 right-0 z-[42] px-3 pointer-events-none" style="bottom: calc(env(safe-area-inset-bottom, 0px) + 92px);">
-        <div class="max-w-md mx-auto bg-slate-800/95 backdrop-blur-2xl border border-white/10 rounded-[28px] shadow-[0_-20px_60px_-10px_rgba(99,102,241,0.35)] px-4 pt-3 pb-4">
+        <div class="max-w-md mx-auto bg-slate-800/95 backdrop-blur-2xl border border-white/10 rounded-[28px] shadow-[0_-20px_60px_-10px_rgb(var(--ac-500)/0.35)] px-4 pt-3 pb-4">
             <div class="w-10 h-1 rounded-full bg-slate-600 mx-auto mb-3"></div>
             <div class="flex items-center justify-between mb-3 px-1">
                 <div>
                     <h3 class="text-sm font-bold text-white">Acciones rápidas</h3>
                     <p class="text-[11px] text-slate-400 flex items-center gap-1.5"><span id="sheetDot" class="w-2 h-2 rounded-full bg-slate-500 shrink-0"></span><span id="sheetNube">Nube: sin conexión</span></p>
                 </div>
-                <button onclick="cerrarMenuAcciones()" class="w-8 h-8 rounded-full bg-slate-700/70 hover:bg-slate-600 text-slate-300 flex items-center justify-center transition active:scale-90" aria-label="Cerrar">
-                    <i class="fa-solid fa-xmark text-sm"></i>
-                </button>
+                <div class="flex items-center gap-2">
+                    <button id="btnEditarMenu" onclick="alternarEdicionMenu()" class="h-8 px-3 rounded-full bg-slate-700/70 hover:bg-slate-600 text-slate-300 text-[11px] font-semibold flex items-center gap-1.5 transition active:scale-90" aria-label="Editar orden del menú">
+                        <i class="fa-solid fa-arrows-up-down-left-right text-[11px]"></i><span>Editar</span>
+                    </button>
+                    <button onclick="cerrarMenuAcciones()" class="w-8 h-8 rounded-full bg-slate-700/70 hover:bg-slate-600 text-slate-300 flex items-center justify-center transition active:scale-90" aria-label="Cerrar">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="avisoEditarMenu" class="hidden items-center justify-between gap-2 mb-2 px-2.5 py-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/30">
+                <span class="text-[11px] text-indigo-300"><i class="fa-solid fa-hand-pointer mr-1"></i>Arrastra para ordenar, o pasa íconos entre el menú y la barra (máx. 5). Usa <b>+</b> y <b>−</b> para agregar o quitar.</span>
+                <button onclick="restablecerOrdenMenu()" class="text-[11px] text-slate-300 underline underline-offset-2">Restablecer</button>
             </div>
 
             <button onclick="accionMenu(() => abrirModalDeudor())" class="w-full mb-3 flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-500 hover:to-fuchsia-500 text-white shadow-lg shadow-indigo-900/40 active:scale-[0.98] transition">
@@ -496,6 +590,14 @@
                     <span class="menu-ico from-indigo-500 to-blue-700"><i class="fa-solid fa-chart-simple"></i></span>
                     <span>Estadísticas</span>
                 </button>
+                <button onclick="accionMenu(() => abrirEstiloMenu())" class="menu-tile">
+                    <span class="menu-ico from-indigo-500 to-violet-700"><i class="fa-solid fa-palette"></i></span>
+                    <span>Estilo menú</span>
+                </button>
+                <button onclick="accionMenu(() => abrirColores())" class="menu-tile">
+                    <span class="menu-ico from-fuchsia-500 to-rose-600"><i class="fa-solid fa-fill-drip"></i></span>
+                    <span>Colores</span>
+                </button>
                 <button onclick="accionMenu(() => toggleTema())" class="menu-tile">
                     <span class="menu-ico from-amber-400 to-slate-600"><i class="fa-solid fa-circle-half-stroke"></i></span>
                     <span>Tema</span>
@@ -505,7 +607,7 @@
     </section>
 
     <nav id="dockNav" class="fixed bottom-0 left-0 right-0 z-[43] px-3 pointer-events-none" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);">
-        <div class="dock max-w-md mx-auto relative pointer-events-auto flex items-center justify-between bg-slate-800/65 backdrop-blur-2xl border border-white/10 rounded-[28px] px-2 py-2 shadow-[0_-4px_28px_-6px_rgba(129,140,248,0.4)]">
+        <div class="dock max-w-md mx-auto relative pointer-events-auto flex items-center justify-between bg-slate-800/65 backdrop-blur-2xl border border-white/10 rounded-[28px] px-2 py-2 shadow-[0_-4px_28px_-6px_rgb(var(--ac-400)/0.4)]">
 
             <button data-tab="inicio" onclick="navInicio()" class="dock-item is-active" aria-label="Inicio">
                 <span class="dock-ico"><i class="fa-solid fa-house"></i></span>
@@ -677,8 +779,32 @@
     </div>
 
     <!-- MODAL SELECCIONAR MES -->
+    <div id="modalColores" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);" class="modal-overlay fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-end justify-center p-4 z-[42]" onclick="if(event.target===this)cerrarColores()">
+        <div class="modal-content bg-slate-800/95 backdrop-blur-2xl border border-white/10 w-full max-w-sm rounded-[28px] p-5 shadow-[0_-20px_60px_-10px_rgb(var(--ac-500)/0.35)] animate-modal">
+            <div class="flex justify-between items-center mb-3 border-b border-slate-700/80 pb-3">
+                <h3 class="text-sm font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-fill-drip text-indigo-400"></i> Tema de color
+                </h3>
+                <button onclick="cerrarColores()" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="listaColores" class="grid grid-cols-3 gap-2"></div>
+        </div>
+    </div>
+
+    <div id="modalEstiloMenu" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);" class="modal-overlay fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-end justify-center p-4 z-[42]" onclick="if(event.target===this)cerrarEstiloMenu()">
+        <div class="modal-content bg-slate-800/95 backdrop-blur-2xl border border-white/10 w-full max-w-sm rounded-[28px] p-5 shadow-[0_-20px_60px_-10px_rgb(var(--ac-500)/0.35)] animate-modal">
+            <div class="flex justify-between items-center mb-3 border-b border-slate-700/80 pb-3">
+                <h3 class="text-sm font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-palette text-indigo-400"></i> Estilo del menú
+                </h3>
+                <button onclick="cerrarEstiloMenu()" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="listaEstiloMenu" class="space-y-2 max-h-[52vh] overflow-y-auto pr-0.5"></div>
+        </div>
+    </div>
+
     <div id="modalSeleccionarMes" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);" class="modal-overlay fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-end justify-center p-4 z-[42]" onclick="if(event.target===this)cerrarModalSeleccionarMes()">
-        <div class="modal-content bg-slate-800/95 backdrop-blur-2xl border border-white/10 w-full max-w-sm rounded-[28px] p-5 shadow-[0_-20px_60px_-10px_rgba(99,102,241,0.35)] animate-modal">
+        <div class="modal-content bg-slate-800/95 backdrop-blur-2xl border border-white/10 w-full max-w-sm rounded-[28px] p-5 shadow-[0_-20px_60px_-10px_rgb(var(--ac-500)/0.35)] animate-modal">
             <div class="flex justify-between items-center mb-4 border-b border-slate-700/80 pb-3">
                 <h3 class="text-sm font-bold text-slate-100 flex items-center gap-2">
                     <i class="fa-solid fa-calendar-check text-indigo-400"></i> Seleccionar Mes
@@ -687,13 +813,19 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <div class="flex items-center justify-between mb-4 bg-slate-900/80 px-3 py-2 rounded-xl border border-slate-700">
-                <button onclick="cambiarAnioSelector(-1)" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-chevron-left"></i></button>
-                <span id="anioSelectorDisplay" class="font-bold font-mono text-indigo-300 text-sm">2026</span>
-                <button onclick="cambiarAnioSelector(1)" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-chevron-right"></i></button>
+            <div class="flex items-center justify-between mb-3 bg-slate-900/80 px-2 py-1.5 rounded-2xl border border-slate-700">
+                <button onclick="cambiarAnioSelector(-1)" class="w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-slate-700/60 active:scale-90 transition flex items-center justify-center" aria-label="Año anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="text-center leading-tight">
+                    <span id="anioSelectorDisplay" class="block font-bold font-mono text-indigo-300 text-base">2026</span>
+                    <span id="totalAnioSelector" class="block text-[10px] text-slate-400 font-mono">Sin datos</span>
+                </div>
+                <button onclick="cambiarAnioSelector(1)" class="w-9 h-9 rounded-xl text-slate-400 hover:text-white hover:bg-slate-700/60 active:scale-90 transition flex items-center justify-center" aria-label="Año siguiente"><i class="fa-solid fa-chevron-right"></i></button>
             </div>
             <div id="gridMesesSelector" class="grid grid-cols-3 gap-2">
             </div>
+            <button onclick="irAHoyDesdeModal()" class="mt-3 w-full flex items-center justify-center gap-2 py-2 rounded-xl border border-indigo-500/40 bg-indigo-500/10 text-indigo-300 text-xs font-semibold hover:bg-indigo-500/20 active:scale-[0.98] transition">
+                <i class="fa-solid fa-calendar-day"></i> Ir al mes actual
+            </button>
         </div>
     </div>
 
@@ -1301,26 +1433,62 @@
         function renderizarGridMesesModal() {
             document.getElementById('anioSelectorDisplay').innerText = anioSeleccionModal;
             const grid = document.getElementById('gridMesesSelector');
-            grid.innerHTML = "";
+            const hoy = new Date();
+            let totalAnio = 0, mesesConDatos = 0;
+            let html = '';
 
             MESES_CORTOS.forEach((mesCorto, idx) => {
-                const claveTemp = obtenerClaveMes(anioSeleccionModal, idx);
-                const esMesSeleccionado = (idx === mesActualIndex && anioSeleccionModal === anioActual);
-                const tieneDatos = historialMeses[claveTemp] && historialMeses[claveTemp].length > 0;
-
-                let btnClass = "bg-slate-900 border-slate-700 text-slate-300 hover:bg-indigo-600/30 hover:border-indigo-500/50 hover:text-white";
-                if (esMesSeleccionado) {
-                    btnClass = "bg-indigo-600 text-white font-bold border-indigo-400 ring-2 ring-indigo-400/50";
+                const clave = obtenerClaveMes(anioSeleccionModal, idx);
+                const esSel = (idx === mesActualIndex && anioSeleccionModal === anioActual);
+                const esHoy = (idx === hoy.getMonth() && anioSeleccionModal === hoy.getFullYear());
+                // Para el mes abierto se usan los datos en pantalla (siempre al día)
+                const lista = (clave === claveMesActual && Array.isArray(datosDeudores)) ? datosDeudores : historialMeses[clave];
+                const n = Array.isArray(lista) ? lista.length : 0;
+                let total = 0, cobrado = 0;
+                if (n > 0) {
+                    try { lista.forEach(d => { total += subtotalDe(d); cobrado += cobradoDe(d); }); } catch (e) {}
+                    totalAnio += total; mesesConDatos++;
                 }
+                const pct = total > 0 ? Math.min(100, Math.round((cobrado / total) * 100)) : 0;
+                const completo = n > 0 && total > 0 && pct >= 100;
 
-                grid.innerHTML += `
-                    <button onclick="seleccionarMesDesdeModal(${idx})" class="p-2.5 rounded-xl border text-center transition flex flex-col items-center justify-center gap-1 ${btnClass}">
-                        <span class="text-xs font-mono font-bold">${mesCorto}</span>
-                        ${tieneDatos ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : '<span class="w-1.5 h-1.5 rounded-full bg-slate-700"></span>'}
-                    </button>
-                `;
+                const cls = esSel
+                    ? 'bg-indigo-600 text-white border-indigo-400 ring-2 ring-indigo-400/50 shadow-lg shadow-indigo-900/40'
+                    : (n > 0 ? 'bg-slate-900 border-slate-700 text-slate-200 hover:bg-indigo-600/20 hover:border-indigo-500/50'
+                             : 'bg-slate-900/50 border-slate-700/60 text-slate-500 hover:bg-slate-800 hover:border-slate-600');
+                const sec = esSel ? 'text-indigo-100/80' : 'text-slate-400';
+                const monto = esSel ? 'text-white' : 'text-slate-100';
+                const pista = esSel ? 'bg-white/25' : 'bg-slate-700/70';
+                const relleno = esSel ? 'bg-white' : 'bg-emerald-400';
+                const pillHoy = esHoy ? `<span class="text-[8px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full ${esSel ? 'bg-white/25 text-white' : 'bg-indigo-500/25 text-indigo-300'}">Hoy</span>` : '';
+                const check = completo ? `<i class="fa-solid fa-circle-check text-[10px] ${esSel ? 'text-white' : 'text-emerald-400'}"></i>` : '';
+
+                html += `
+                    <button onclick="seleccionarMesDesdeModal(${idx})" class="p-2.5 rounded-2xl border text-left transition active:scale-95 flex flex-col gap-0.5 min-w-0 ${cls}">
+                        <span class="flex items-center justify-between gap-1">
+                            <span class="text-[13px] font-bold">${mesCorto}</span>
+                            <span class="flex items-center gap-1">${pillHoy}${check}</span>
+                        </span>
+                        ${n > 0 ? `
+                        <span class="text-[10px] ${sec}">${n} deudor${n === 1 ? '' : 'es'}</span>
+                        <span class="text-[11px] font-mono font-bold truncate ${monto}">${formatearMoneda(total)}</span>
+                        <span class="block h-1 rounded-full overflow-hidden mt-1 ${pista}"><span class="block h-full rounded-full ${relleno}" style="width:${pct}%"></span></span>`
+                        : `
+                        <span class="text-[10px]">Sin datos</span>
+                        <span class="text-[11px] font-mono">—</span>
+                        <span class="block h-1 mt-1"></span>`}
+                    </button>`;
             });
+            grid.innerHTML = html;
+            const tot = document.getElementById('totalAnioSelector');
+            if (tot) tot.textContent = mesesConDatos > 0 ? `Total ${mesesConDatos} mes${mesesConDatos === 1 ? '' : 'es'}: ${formatearMoneda(totalAnio)}` : 'Sin datos este año';
         }
+
+        window.irAHoyDesdeModal = function() {
+            const h = new Date();
+            anioSeleccionModal = h.getFullYear();
+            seleccionarMesDesdeModal(h.getMonth());
+        };
 
         window.seleccionarMesDesdeModal = function(mesIdx) {
             mesActualIndex = mesIdx;
@@ -2095,11 +2263,38 @@
             const inp = $('inputBuscar');
             let tabActual = 'inicio';
 
-            function setActivo(tab) {
-                if (tab === tabActual) return;
+            const modalAbierto = id => { const m = document.getElementById(id); return !!m && !m.classList.contains('hidden') && !m.classList.contains('cerrando'); };
+            // Pestaña que corresponde según lo que está abierto en pantalla
+            function tabDeseada() {
+                if (modalAbierto('modalListaDeudores')) return 'deudores';
+                if (modalAbierto('modalSeleccionarMes')) return 'meses';
+                const enBusqueda = inp && (inp.value.trim() || document.activeElement === inp);
+                return enBusqueda ? 'buscar' : 'inicio';
+            }
+            function pintarActivo(tab) {
                 tabActual = tab;
                 dockTabs.forEach(b => b.classList.toggle('is-active', b.dataset.tab === tab));
             }
+            function setActivo(tab) {
+                // Mientras una ventana (Meses / Deudores) está abierta, manda su botón
+                if (modalAbierto('modalListaDeudores') || modalAbierto('modalSeleccionarMes')) return;
+                if (tab === tabActual) return;
+                pintarActivo(tab);
+            }
+            function sincronizarActivo() {
+                const t = tabDeseada();
+                if (t !== tabActual) pintarActivo(t);
+            }
+            // La ventana de deudores se crea después de este script, así que se observa todo el documento
+            const IDS_VENTANAS = new Set(['modalListaDeudores', 'modalSeleccionarMes']);
+            new MutationObserver(muts => { if (muts.some(m => IDS_VENTANAS.has(m.target.id))) sincronizarActivo(); })
+                .observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+            // Respaldo: al presionar Meses o Deudores, revisar de nuevo cuando la ventana ya cambió
+            document.addEventListener('click', e => {
+                const b = e.target.closest && e.target.closest('#dockNav .dock-item[data-tab]');
+                if (!b || (b.dataset.tab !== 'meses' && b.dataset.tab !== 'deudores')) return;
+                [0, 120, 450].forEach(t => setTimeout(sincronizarActivo, t));
+            });
 
             window.abrirMenuAcciones = function () {
                 const _listaD = document.getElementById('modalListaDeudores'); if (_listaD && !_listaD.classList.contains('hidden')) cerrarListaDeudores(); const _selMes = document.getElementById('modalSeleccionarMes'); if (_selMes && !_selMes.classList.contains('hidden')) cerrarModalSeleccionarMes();
@@ -2924,7 +3119,7 @@
         // ===== Ventana flotante con la lista de deudores =====
         document.body.insertAdjacentHTML('beforeend', `
             <div id="modalListaDeudores" class="modal-overlay fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-end justify-center p-4 z-[42]" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);" onclick="if(event.target===this)cerrarListaDeudores()">
-                <div class="modal-content bg-slate-800/95 backdrop-blur-2xl border border-white/10 w-full max-w-sm rounded-[28px] p-5 shadow-[0_-20px_60px_-10px_rgba(99,102,241,0.35)]">
+                <div class="modal-content bg-slate-800/95 backdrop-blur-2xl border border-white/10 w-full max-w-sm rounded-[28px] p-5 shadow-[0_-20px_60px_-10px_rgb(var(--ac-500)/0.35)]">
                     <div class="flex justify-between items-center mb-3">
                         <h3 class="text-sm font-bold text-slate-100">Deudores</h3>
                         <button onclick="cerrarListaDeudores()" class="text-slate-400 hover:text-white p-1" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
@@ -4264,6 +4459,325 @@
                 mostrarToast('No se pudo restaurar desde Drive. Toca de nuevo para autorizar.', { deshacer: false });
             }
         }
+    </script>
+
+    <script>
+        // ===== Estilos de menú inferior elegibles =====
+        (function () {
+            const ESTILOS = [
+                { id: '0', nombre: 'Clásico' },
+                { id: '1', nombre: 'Cristal líquido' },
+                { id: '2', nombre: 'Lente neón oscuro' },
+                { id: '3', nombre: 'Rebote' },
+                { id: '4', nombre: 'Onda neón' },
+                { id: '5', nombre: 'Foco' },
+                { id: '6', nombre: 'Botón flotante' }
+            ];
+            const KEY = 'deudores_estilo_menu';
+            const dock = () => document.querySelector('#dockNav .dock');
+            const leer = () => { try { const v = localStorage.getItem(KEY); return ESTILOS.some(e => e.id === v) ? v : '0'; } catch (e) { return '0'; } };
+            let actual = leer();
+
+            function aplicar(id) {
+                const d = dock(); if (!d) return;
+                d.setAttribute('data-dock', id);
+                actual = id;
+            }
+            function marcar() {
+                document.querySelectorAll('#listaEstiloMenu [data-estilo]').forEach(el => {
+                    const sel = el.dataset.estilo === actual;
+                    el.classList.toggle('border-indigo-500', sel);
+                    el.classList.toggle('bg-indigo-500/15', sel);
+                    el.classList.toggle('border-slate-700', !sel);
+                    const ck = el.querySelector('.estilo-check'); if (ck) ck.classList.toggle('hidden', !sel);
+                });
+            }
+            function construir() {
+                const lista = document.getElementById('listaEstiloMenu');
+                const base = dock();
+                if (!lista || !base) return;
+                lista.innerHTML = '';
+                ESTILOS.forEach(e => {
+                    const fila = document.createElement('div');
+                    fila.setAttribute('role', 'button'); fila.tabIndex = 0;
+                    fila.dataset.estilo = e.id;
+                    fila.className = 'rounded-2xl border p-3 cursor-pointer transition active:scale-[0.98] bg-slate-900/40';
+                    fila.innerHTML = `<div class="flex items-center justify-between"><span class="text-xs font-semibold text-slate-200">${e.id === '0' ? '' : e.id + ' · '}${e.nombre}</span><i class="estilo-check fa-solid fa-circle-check text-indigo-300 hidden"></i></div>`;
+                    const prev = document.createElement('div');
+                    prev.className = 'dock-prev'; prev.setAttribute('aria-hidden', 'true');
+                    const inner = document.createElement('div');
+                    const clon = base.cloneNode(true);
+                    clon.setAttribute('data-dock', e.id);
+                    clon.classList.remove('relative');
+                    clon.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+                    clon.querySelectorAll('[onclick]').forEach(n => n.removeAttribute('onclick'));
+                    clon.querySelectorAll('button').forEach(n => n.tabIndex = -1);
+                    const items = clon.querySelectorAll('.dock-item');
+                    items.forEach(n => n.classList.remove('is-active'));
+                    if (items[1]) items[1].classList.add('is-active');
+                    inner.appendChild(clon); prev.appendChild(inner); fila.appendChild(prev);
+                    const elegir = () => {
+                        try { localStorage.setItem(KEY, e.id); } catch (err) {}
+                        aplicar(e.id); marcar();
+                        if (navigator.vibrate) navigator.vibrate(8);
+                    };
+                    fila.addEventListener('click', elegir);
+                    fila.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); elegir(); } });
+                    lista.appendChild(fila);
+                });
+                marcar();
+            }
+
+            window.abrirEstiloMenu = function () {
+                const m = document.getElementById('modalEstiloMenu'); if (!m) return;
+                construir();
+                m.classList.remove('hidden'); m.classList.add('flex');
+            };
+            window.cerrarEstiloMenu = function () {
+                const m = document.getElementById('modalEstiloMenu'); if (!m) return;
+                m.classList.add('hidden'); m.classList.remove('flex');
+            };
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarEstiloMenu(); });
+            aplicar(actual);
+        })();
+    </script>
+
+    <script>
+        // ===== Temas de color + editar/ordenar menús =====
+        (function () {
+            // --- Selector de tema de color ---
+            function marcarColor() {
+                document.querySelectorAll('#listaColores [data-color]').forEach(el => {
+                    const sel = el.dataset.color === window.temaColorActual;
+                    el.classList.toggle('border-indigo-500', sel);
+                    el.classList.toggle('bg-indigo-500/15', sel);
+                    el.classList.toggle('border-slate-700', !sel);
+                    const ck = el.querySelector('.color-check'); if (ck) ck.classList.toggle('hidden', !sel);
+                });
+            }
+            function construirColores() {
+                const lista = document.getElementById('listaColores'); if (!lista) return;
+                lista.innerHTML = '';
+                Object.keys(window.TEMAS_COLOR).forEach(id => {
+                    const t = window.TEMAS_COLOR[id];
+                    const el = document.createElement('div');
+                    el.setAttribute('role', 'button'); el.tabIndex = 0; el.dataset.color = id;
+                    el.className = 'relative flex flex-col items-center gap-1.5 rounded-2xl border p-3 cursor-pointer transition active:scale-95 bg-slate-900/40';
+                    el.innerHTML = `<span class="w-11 h-11 rounded-full shadow-lg" style="background: linear-gradient(135deg, rgb(${t.v[4]}), rgb(${t.v[6]}));"></span>
+                        <span class="text-[11px] font-semibold text-slate-200">${t.n}</span>
+                        <i class="color-check fa-solid fa-circle-check text-indigo-300 text-xs absolute top-1.5 right-1.5 hidden"></i>`;
+                    const elegir = () => {
+                        try { localStorage.setItem('deudores_tema_color', id); } catch (e) {}
+                        window.aplicarTemaColor(id); marcarColor();
+                        if (navigator.vibrate) navigator.vibrate(8);
+                    };
+                    el.addEventListener('click', elegir);
+                    el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); elegir(); } });
+                    lista.appendChild(el);
+                });
+                marcarColor();
+            }
+            window.abrirColores = function () {
+                const m = document.getElementById('modalColores'); if (!m) return;
+                construirColores();
+                m.classList.remove('hidden'); m.classList.add('flex');
+            };
+            window.cerrarColores = function () {
+                const m = document.getElementById('modalColores'); if (!m) return;
+                m.classList.add('hidden'); m.classList.remove('flex');
+            };
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarColores(); });
+
+            // --- Barra de abajo y menú (+): ordenar, agregar y quitar íconos ---
+            const MAX_DOCK = 5;
+            const KEY_V2 = 'deudores_barras_v2', KEY_M = 'deudores_orden_menu', KEY_D = 'deudores_orden_dock';
+            const grid = document.querySelector('#menuSheet .grid');
+            const dock = document.querySelector('#dockNav .dock');
+            const centro = dock ? dock.querySelector('.dock-center') : null;
+            const sheet = document.getElementById('menuSheet');
+            const reg = new Map();       // clave -> { dockEl, tileEl }
+            const defDock = [], defMenu = [];
+            const ETIQ_TAB = { inicio: 'Inicio', buscar: 'Buscar', meses: 'Meses', deudores: 'Deudores' };
+            const GRAD_TAB = { inicio: 'from-indigo-500 to-blue-600', buscar: 'from-sky-500 to-blue-700', meses: 'from-amber-500 to-orange-600', deudores: 'from-fuchsia-500 to-pink-600' };
+
+            function insignia(el, tipo) {
+                const b = document.createElement('span');
+                b.className = 'badge-edit ' + tipo; b.dataset.accion = tipo;
+                b.innerHTML = tipo === 'quitar' ? '<i class="fa-solid fa-minus"></i>' : '<i class="fa-solid fa-plus"></i>';
+                el.appendChild(b);
+            }
+            function crearTile(clave, etiqueta, icono, grad, onclick) {
+                const t = document.createElement('button');
+                t.className = 'menu-tile'; t.dataset.key = clave; t.setAttribute('onclick', onclick);
+                t.innerHTML = `<span class="menu-ico ${grad}"><i class="${icono}"></i></span><span>${etiqueta}</span>`;
+                return t;
+            }
+            function crearDockItem(clave, etiqueta, icono, onclick) {
+                const b = document.createElement('button');
+                b.className = 'dock-item'; b.dataset.key = clave; b.setAttribute('aria-label', etiqueta); b.setAttribute('onclick', onclick);
+                b.innerHTML = `<span class="dock-ico"><i class="${icono}"></i></span>`;
+                return b;
+            }
+            if (grid && dock) {
+                // Botones de navegación existentes (Inicio, Buscar, Meses, Deudores)
+                [...dock.children].filter(el => el.classList.contains('dock-item')).forEach(b => {
+                    const k = b.dataset.tab; const ic = b.querySelector('i').className; const fn = b.getAttribute('onclick');
+                    b.dataset.key = k;
+                    reg.set(k, { dockEl: b, tileEl: crearTile(k, ETIQ_TAB[k] || k, ic, GRAD_TAB[k] || 'from-slate-500 to-slate-700', fn) });
+                    defDock.push(k);
+                });
+                // Acciones del menú (+)
+                [...grid.children].filter(el => el.classList.contains('menu-tile')).forEach(t => {
+                    const sp = t.querySelectorAll('span'); const etiqueta = sp[sp.length - 1].textContent.trim();
+                    const k = 't:' + etiqueta; const ic = t.querySelector('i').className;
+                    const grad = t.querySelector('.menu-ico').className.replace('menu-ico', '').trim();
+                    const m = (t.getAttribute('onclick') || '').match(/^accionMenu\(\(\) => ([\s\S]*)\)$/);
+                    t.dataset.key = k;
+                    reg.set(k, { tileEl: t, dockEl: crearDockItem(k, etiqueta, ic, m ? m[1] : t.getAttribute('onclick')) });
+                    defMenu.push(k);
+                });
+                reg.forEach(r => { insignia(r.dockEl, 'quitar'); insignia(r.tileEl, 'agregar'); });
+            }
+
+            function layoutDock() {
+                if (!dock) return;
+                const n = [...dock.children].filter(el => el.classList.contains('dock-item')).length;
+                const izq = Math.ceil(n / 2), der = Math.floor(n / 2);
+                dock.style.gridTemplateColumns = (izq ? `repeat(${izq}, 1fr) ` : '') + '64px' + (der ? ` repeat(${der}, 1fr)` : '');
+                if (centro) centro.style.gridColumn = String(izq + 1);
+                document.body.classList.toggle('dock-lleno', n >= MAX_DOCK);
+            }
+            const clavesDock = () => [...dock.children].filter(el => el.classList.contains('dock-item')).map(el => el.dataset.key);
+            const clavesMenu = () => [...grid.children].filter(el => el.classList.contains('menu-tile')).map(el => el.dataset.key);
+            function aplicarEstado(dockKeys, menuKeys) {
+                const usados = new Set();
+                [...dock.children].filter(el => el.classList.contains('dock-item')).forEach(el => el.remove());
+                [...grid.children].filter(el => el.classList.contains('menu-tile')).forEach(el => el.remove());
+                dockKeys.forEach(k => { const r = reg.get(k); if (r && !usados.has(k) && usados.size < MAX_DOCK) { usados.add(k); dock.appendChild(r.dockEl); } });
+                menuKeys.concat(defMenu, defDock).forEach(k => { const r = reg.get(k); if (r && !usados.has(k)) { usados.add(k); grid.appendChild(r.tileEl); } });
+                layoutDock();
+            }
+            function leerEstado() {
+                try {
+                    const v = JSON.parse(localStorage.getItem(KEY_V2));
+                    if (v && Array.isArray(v.dock) && Array.isArray(v.menu)) return v;
+                } catch (e) {}
+                // Migrar el orden guardado en la versión anterior
+                let d = defDock.slice(), m = defMenu.slice();
+                try { const od = JSON.parse(localStorage.getItem(KEY_D)); if (Array.isArray(od)) d = od.filter(k => reg.has(k)); } catch (e) {}
+                try { const om = JSON.parse(localStorage.getItem(KEY_M)); if (Array.isArray(om)) m = om.map(x => 't:' + x).filter(k => reg.has(k)); } catch (e) {}
+                return { dock: d, menu: m };
+            }
+            const guardar = () => { try { localStorage.setItem(KEY_V2, JSON.stringify({ dock: clavesDock(), menu: clavesMenu() })); } catch (e) {} };
+            if (grid && dock) { const st = leerEstado(); aplicarEstado(st.dock, st.menu); }
+
+            let editando = false;
+            function setEdicion(v) {
+                if (editando === v) return;
+                editando = v;
+                document.body.classList.toggle('editando-menu', v);
+                const btn = document.getElementById('btnEditarMenu');
+                const aviso = document.getElementById('avisoEditarMenu');
+                if (btn) {
+                    btn.querySelector('span').textContent = v ? 'Listo' : 'Editar';
+                    btn.classList.toggle('bg-indigo-600', v); btn.classList.toggle('text-white', v);
+                    btn.classList.toggle('bg-slate-700/70', !v); btn.classList.toggle('text-slate-300', !v);
+                }
+                if (aviso) { aviso.classList.toggle('hidden', !v); aviso.classList.toggle('flex', v); }
+            }
+            window.alternarEdicionMenu = function () { setEdicion(!editando); };
+            window.restablecerOrdenMenu = function () {
+                aplicarEstado(defDock, defMenu);
+                try { localStorage.removeItem(KEY_V2); localStorage.removeItem(KEY_M); localStorage.removeItem(KEY_D); } catch (e) {}
+            };
+            // Al cerrar el menú se sale del modo edición
+            if (sheet) new MutationObserver(() => { if (!sheet.classList.contains('is-open')) setEdicion(false); })
+                .observe(sheet, { attributes: true, attributeFilter: ['class'] });
+
+            function pasarPorBoton(clave, accion) {
+                const r = reg.get(clave); if (!r) return;
+                if (accion === 'quitar') {
+                    r.dockEl.remove(); grid.appendChild(r.tileEl);
+                } else {
+                    if (clavesDock().length >= MAX_DOCK) return;
+                    r.tileEl.remove(); dock.appendChild(r.dockEl);
+                }
+                layoutDock(); guardar();
+            }
+            // En modo edición los toques no ejecutan las acciones; los + / − sí funcionan
+            document.addEventListener('click', e => {
+                if (!editando) return;
+                const ins = e.target.closest('.badge-edit');
+                if (ins && ins.parentElement && ins.parentElement.dataset.key) {
+                    e.preventDefault(); e.stopPropagation();
+                    pasarPorBoton(ins.parentElement.dataset.key, ins.dataset.accion);
+                    return;
+                }
+                if (e.target.closest('#menuSheet .menu-tile, #dockNav .dock-item')) { e.preventDefault(); e.stopPropagation(); }
+            }, true);
+
+            // Arrastrar: ordenar dentro de un lado o pasar íconos entre el menú y la barra
+            (function () {
+                let item = null, pid = null, gx = 0, gy = 0, sx = 0, sy = 0, mov = false;
+                document.addEventListener('pointerdown', e => {
+                    if (!editando || (e.pointerType === 'mouse' && e.button !== 0)) return;
+                    if (e.target.closest('.badge-edit')) return;
+                    const it = e.target.closest('#menuSheet .menu-tile, #dockNav .dock-item');
+                    if (!it || !it.dataset.key) return;
+                    item = it; pid = e.pointerId; sx = e.clientX; sy = e.clientY; mov = false;
+                    const r = it.getBoundingClientRect(); gx = sx - r.left; gy = sy - r.top;
+                });
+                function destinoEn(x, y) {
+                    const rd = dock.getBoundingClientRect(), rg = grid.getBoundingClientRect();
+                    if (x >= rd.left - 12 && x <= rd.right + 12 && y >= rd.top - 26 && y <= rd.bottom + 26) return dock;
+                    if (x >= rg.left - 8 && x <= rg.right + 8 && y >= rg.top - 8 && y <= rg.bottom + 8) return grid;
+                    return null;
+                }
+                function mover(x, y) {
+                    // ¿Cambió de lado (menú <-> barra)?
+                    const dest = destinoEn(x, y);
+                    if (dest && dest !== item.parentElement && !(dest === dock && clavesDock().length >= MAX_DOCK)) {
+                        const r = reg.get(item.dataset.key);
+                        const nuevo = dest === dock ? r.dockEl : r.tileEl;
+                        item.classList.remove('ord-arrastrando'); item.style.transform = '';
+                        item.remove();
+                        dest.appendChild(nuevo);
+                        layoutDock();
+                        item = nuevo; item.classList.add('ord-arrastrando');
+                        const nr = item.getBoundingClientRect(); gx = nr.width / 2; gy = nr.height / 2;
+                    }
+                    // Intercambio con vecinos del mismo lado
+                    const cont = item.parentElement;
+                    const hijos = [...cont.children];
+                    const objetivo = hijos.find(h => {
+                        if (h === item || !h.dataset || !h.dataset.key) return false;
+                        const r = h.getBoundingClientRect();
+                        return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+                    });
+                    if (objetivo) cont.insertBefore(item, hijos.indexOf(item) < hijos.indexOf(objetivo) ? objetivo.nextSibling : objetivo);
+                    item.style.transform = '';
+                    const r = item.getBoundingClientRect();
+                    item.style.transform = `translate(${x - gx - r.left}px, ${y - gy - r.top}px)`;
+                }
+                document.addEventListener('pointermove', e => {
+                    if (!item || e.pointerId !== pid) return;
+                    if (!mov) {
+                        if (Math.hypot(e.clientX - sx, e.clientY - sy) < 6) return;
+                        mov = true; item.classList.add('ord-arrastrando');
+                        if (navigator.vibrate) navigator.vibrate(10);
+                    }
+                    if (e.cancelable) e.preventDefault();
+                    mover(e.clientX, e.clientY);
+                }, { passive: false });
+                const fin = e => {
+                    if (!item || e.pointerId !== pid) return;
+                    const it = item; item = null;
+                    if (mov) { it.classList.remove('ord-arrastrando'); it.style.transform = ''; layoutDock(); guardar(); }
+                };
+                document.addEventListener('pointerup', fin);
+                document.addEventListener('pointercancel', fin);
+            })();
+        })();
     </script>
 </body>
 </html>
