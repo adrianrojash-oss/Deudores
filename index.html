@@ -390,58 +390,36 @@
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen font-sans antialiased pb-36 sm:pb-32 selection:bg-indigo-500 selection:text-white relative">
 
-    <header class="bg-slate-800/95 border-b border-slate-700/80 z-30 shadow-lg">
-        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex flex-col gap-3">
-            
-            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 min-w-0 w-full sm:w-auto justify-between sm:justify-start">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="bg-indigo-600/20 p-2 rounded-xl border border-indigo-500/30 text-indigo-400 shrink-0">
-                            <i class="fa-solid fa-wallet text-xl sm:text-2xl"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <h1 class="text-base sm:text-xl font-bold text-white flex flex-wrap items-center gap-x-2 gap-y-1 leading-tight">
-                                <span>Deudores</span>
-                                <span id="mesBadge" class="bg-indigo-900/60 text-indigo-300 text-[9px] sm:text-xs px-2 py-0.5 rounded-full border border-indigo-500/40 font-mono uppercase shrink-0">SEPTIEMBRE</span>
-                            </h1>
-                            <p class="text-[11px] text-slate-400 hidden sm:block">Control automático de cuotas, saldos e historial mensual en Supabase.</p>
-                        </div>
-                    </div>
+    <header class="sticky top-0 z-30 bg-slate-900/85 backdrop-blur-xl border-b border-slate-700/50" style="padding-top: env(safe-area-inset-top, 0px);">
+        <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2 flex flex-col gap-2">
 
-                    <!-- Supabase Sync Indicator Badge -->
-                    <div id="cloudStatusBadge" onclick="abrirModalConfigSupabase()" class="flex items-center space-x-1.5 bg-slate-900 border border-slate-700/80 px-2 py-1 rounded-xl text-[10px] font-mono text-slate-300 shadow-inner shrink-0 cursor-pointer hover:border-indigo-500 transition" title="Haz clic para configurar Supabase">
-                        <span id="cloudDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
-                        <span id="cloudText" class="text-[10px] whitespace-nowrap">Conectando...</span>
-                    </div>
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <i class="fa-solid fa-wallet text-indigo-400 text-lg shrink-0"></i>
+                    <h1 class="text-base font-bold text-white leading-tight truncate">Deudores</h1>
+                    <span id="mesBadge" class="hidden">SEPTIEMBRE</span>
                 </div>
 
-                <div class="grid grid-cols-[auto_1fr_auto] sm:flex sm:items-center sm:justify-end gap-2 w-full sm:w-auto">
-                    <button onclick="abrirModalReglas()" class="bg-slate-900 hover:bg-slate-950 border border-slate-700 text-indigo-400 px-2.5 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm text-xs" title="Reglas del Sistema de Cuotas">
-                        <i class="fa-solid fa-circle-info text-sm"></i>
-                        <span class="text-[11px] text-slate-300 hidden sm:inline">Reglas</span>
-                    </button>
-                    
-                    <div class="flex items-center justify-self-center bg-slate-900 border border-indigo-500/60 rounded-xl overflow-hidden shadow-sm">
-                        <button onclick="cambiarMesRapido(-1)" class="px-2 py-1.5 text-indigo-300 hover:bg-indigo-600/20 transition text-xs" title="Mes Anterior">
-                            <i class="fa-solid fa-chevron-left"></i>
-                        </button>
-                        <button onclick="abrirModalSeleccionarMes()" class="px-2.5 sm:px-3 py-1.5 font-mono font-bold text-[11px] sm:text-xs leading-none text-indigo-300 hover:bg-indigo-600/20 transition inline-flex items-center gap-1.5 min-h-[32px]">
-                            <i class="fa-solid fa-calendar-days text-indigo-400 text-xs shrink-0"></i>
-                            <span id="labelMesAnioBoton" class="block leading-none pt-px">SEP 2026</span>
-                        </button>
-                        <button onclick="cambiarMesRapido(1)" class="px-2 py-1.5 text-indigo-300 hover:bg-indigo-600/20 transition text-xs" title="Mes Siguiente">
-                            <i class="fa-solid fa-chevron-right"></i>
-                        </button>
+                <!-- Derecha: estado de Supabase + mes (solo informativo) -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <div id="cloudStatusBadge" onclick="abrirModalConfigSupabase()" class="flex items-center p-1.5 cursor-pointer shrink-0" title="Estado de la nube · toca para configurar Supabase">
+                        <span id="cloudDot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse shrink-0"></span>
+                        <span id="cloudTextCorto" class="ml-1.5 text-[10px] font-mono text-slate-400 leading-none whitespace-nowrap">Conect…</span>
+                        <span id="cloudText" class="sr-only">Conectando...</span>
                     </div>
-                    <button id="btnOpciones" onclick="toggleOpciones(event)" aria-expanded="false" aria-controls="panelOpciones" class="bg-slate-900 hover:bg-slate-950 border border-slate-700 text-slate-300 px-2.5 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm text-xs">
-                        <i class="fa-solid fa-sliders text-indigo-400"></i>
-                        <span class="hidden sm:inline">Opciones</span>
-                        <i id="chevOpciones" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-300"></i>
+                    <span id="labelMesAnioBoton" class="font-mono text-[11px] font-semibold tracking-wide text-slate-400 leading-none select-none">SEP 2026</span>
+                    <!-- (el botón de opciones se quitó; sigue oculto para no romper el código) -->
+                    <button id="btnOpciones" onclick="toggleOpciones(event)" aria-expanded="false" aria-controls="panelOpciones" class="hidden" tabindex="-1" aria-hidden="true">
+                        <i class="fa-solid fa-sliders"></i><i id="chevOpciones" class="hidden"></i>
                     </button>
                 </div>
             </div>
 
-            <div id="panelOpciones" class="opciones-cerrado grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-end gap-1.5 sm:gap-2 pt-2 border-t border-slate-700/50">
+            <div id="panelOpciones" style="display:none" class="opciones-cerrado grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-end gap-1.5 sm:gap-2 pt-2 border-t border-slate-700/50">
+
+                <button onclick="abrirModalReglas()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 px-2.5 py-1.5 rounded-lg font-medium text-xs transition shadow flex items-center justify-center gap-1.5" title="Reglas del Sistema de Cuotas">
+                    <i class="fa-solid fa-circle-info"></i> Reglas
+                </button>
 
                 <button onclick="avanzarMesGlobal()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 rounded-lg font-medium text-xs transition shadow flex items-center justify-center gap-1.5" title="Avanza de mes, resetea pagos y suma +1 a las cuotas activas">
                     <i class="fa-solid fa-calendar-plus"></i> +1 Cuota (Nuevo Mes)
@@ -509,28 +487,19 @@
                 </div>
             </div>
 
-            <div id="barraMarcado" class="bg-slate-800/60 border border-slate-700/60 rounded-2xl p-3.5 flex flex-col gap-3 shadow-lg shadow-black/20">
-                <div class="flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 shrink-0 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-300">
-                            <i class="fa-solid fa-list-check"></i>
-                        </div>
-                        <div class="flex items-baseline gap-1.5 text-xs flex-wrap min-w-0">
-                            <span id="cntMarcados" class="font-mono font-bold text-xl leading-none text-indigo-300">0</span>
-                            <span class="text-slate-400">pagados</span>
-                            <span class="text-slate-600 mx-0.5">·</span>
-                            <span id="cntDesmarcados" class="font-mono font-bold text-xl leading-none text-slate-200">0</span>
-                            <span class="text-slate-400">pendientes</span>
-                        </div>
+            <div id="barraMarcado" class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-800/40 border border-slate-700/40">
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2 text-[11px] leading-none mb-1.5">
+                        <span class="text-slate-400 truncate"><span id="cntMarcados" class="font-mono font-semibold text-indigo-300">0</span> pagados · <span id="cntDesmarcados" class="font-mono font-semibold text-slate-300">0</span> pendientes</span>
+                        <span id="pctMarcados" class="font-mono text-[10px] text-slate-500 shrink-0">0%</span>
                     </div>
-                    <span id="pctMarcados" class="shrink-0 font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300">0%</span>
+                    <div class="h-[3px] rounded-full bg-slate-700/50 overflow-hidden">
+                        <div id="barraMarcadosProg" class="h-full rounded-full bg-indigo-500 transition-all duration-500" style="width:0%"></div>
+                    </div>
                 </div>
-                <div class="h-2 rounded-full bg-slate-900/80 overflow-hidden">
-                    <div id="barraMarcadosProg" class="h-full rounded-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-indigo-400 shadow-[0_0_10px_rgb(var(--ac-500)/0.55)] transition-all duration-500" style="width:0%"></div>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                    <button onclick="marcarTodos(true)" class="flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-white bg-gradient-to-br from-indigo-500 to-indigo-700 border border-indigo-400/30 shadow-md shadow-indigo-950/40 hover:brightness-110 active:scale-[0.97] transition"><i class="fa-solid fa-check-double"></i> Marcar todos</button>
-                    <button onclick="marcarTodos(false)" class="flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold bg-slate-900/50 border border-slate-600/60 text-slate-300 hover:bg-slate-700/60 hover:text-white active:scale-[0.97] transition"><i class="fa-solid fa-rotate-left"></i> Desmarcar todos</button>
+                <div class="flex items-center gap-0.5 shrink-0">
+                    <button onclick="marcarTodos(true)" class="w-7 h-7 rounded-lg text-indigo-300/80 hover:text-indigo-200 hover:bg-indigo-500/15 active:scale-90 transition flex items-center justify-center text-[11px]" title="Marcar todos" aria-label="Marcar todos"><i class="fa-solid fa-check-double"></i></button>
+                    <button onclick="marcarTodos(false)" class="w-7 h-7 rounded-lg text-slate-500 hover:text-slate-300 hover:bg-slate-700/50 active:scale-90 transition flex items-center justify-center text-[11px]" title="Desmarcar todos" aria-label="Desmarcar todos"><i class="fa-solid fa-rotate-left"></i></button>
                 </div>
             </div>
             <div id="resumenBusqueda" class="hidden text-[11px] text-slate-400 px-1"></div>
@@ -636,6 +605,14 @@
                 <button onclick="accionMenu(() => abrirEstadisticas())" class="menu-tile">
                     <span class="menu-ico from-indigo-500 to-blue-700"><i class="fa-solid fa-chart-simple"></i></span>
                     <span>Estadísticas</span>
+                </button>
+                <button onclick="accionMenu(() => abrirModalReglas())" class="menu-tile">
+                    <span class="menu-ico from-slate-500 to-slate-700"><i class="fa-solid fa-circle-info"></i></span>
+                    <span>Reglas</span>
+                </button>
+                <button onclick="accionMenu(() => abrirTema())" class="menu-tile">
+                    <span class="menu-ico from-indigo-500 to-fuchsia-600"><i class="fa-solid fa-palette"></i></span>
+                    <span>Tema</span>
                 </button>
                 <button onclick="accionMenu(() => abrirEstiloMenu())" class="menu-tile">
                     <span class="menu-ico from-indigo-500 to-violet-700"><i class="fa-solid fa-palette"></i></span>
@@ -825,31 +802,35 @@
         </div>
     </div>
 
+    <div id="modalTema" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);" class="modal-overlay fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-end justify-center p-4 z-[42]" onclick="if(event.target===this)cerrarTema()">
+        <div class="modal-content bg-slate-800/95 backdrop-blur-2xl border border-white/10 w-full max-w-sm rounded-[28px] p-5 shadow-[0_-20px_60px_-10px_rgb(var(--ac-500)/0.35)] animate-modal flex flex-col" style="max-height: 72vh;">
+            <div class="flex justify-between items-center mb-3 border-b border-slate-700/80 pb-3 shrink-0">
+                <h3 class="text-sm font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-palette text-indigo-400"></i> Tema
+                </h3>
+                <button onclick="cerrarTema()" class="text-slate-400 hover:text-white text-sm" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="temaScroll" class="overflow-y-auto space-y-5 pr-0.5">
+                <section id="temaSecModo">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Modo</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button data-modo="oscuro" onclick="fijarModoTema(false)" class="flex items-center justify-center gap-2 py-2.5 rounded-xl border text-xs font-semibold transition active:scale-95"><i class="fa-solid fa-moon"></i> Oscuro</button>
+                        <button data-modo="claro" onclick="fijarModoTema(true)" class="flex items-center justify-center gap-2 py-2.5 rounded-xl border text-xs font-semibold transition active:scale-95"><i class="fa-solid fa-sun"></i> Claro</button>
+                    </div>
+                </section>
+                <section id="temaSecColor">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Color</p>
+                    <div id="listaColores" class="grid grid-cols-3 gap-2"></div>
+                </section>
+                <section id="temaSecMenu">
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Estilo del menú</p>
+                    <div id="listaEstiloMenu" class="space-y-2"></div>
+                </section>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL SELECCIONAR MES -->
-    <div id="modalColores" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);" class="modal-overlay fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-end justify-center p-4 z-[42]" onclick="if(event.target===this)cerrarColores()">
-        <div class="modal-content bg-slate-800/95 backdrop-blur-2xl border border-white/10 w-full max-w-sm rounded-[28px] p-5 shadow-[0_-20px_60px_-10px_rgb(var(--ac-500)/0.35)] animate-modal">
-            <div class="flex justify-between items-center mb-3 border-b border-slate-700/80 pb-3">
-                <h3 class="text-sm font-bold text-slate-100 flex items-center gap-2">
-                    <i class="fa-solid fa-fill-drip text-indigo-400"></i> Tema de color
-                </h3>
-                <button onclick="cerrarColores()" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div id="listaColores" class="grid grid-cols-3 gap-2"></div>
-        </div>
-    </div>
-
-    <div id="modalEstiloMenu" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);" class="modal-overlay fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-end justify-center p-4 z-[42]" onclick="if(event.target===this)cerrarEstiloMenu()">
-        <div class="modal-content bg-slate-800/95 backdrop-blur-2xl border border-white/10 w-full max-w-sm rounded-[28px] p-5 shadow-[0_-20px_60px_-10px_rgb(var(--ac-500)/0.35)] animate-modal">
-            <div class="flex justify-between items-center mb-3 border-b border-slate-700/80 pb-3">
-                <h3 class="text-sm font-bold text-slate-100 flex items-center gap-2">
-                    <i class="fa-solid fa-palette text-indigo-400"></i> Estilo del menú
-                </h3>
-                <button onclick="cerrarEstiloMenu()" class="text-slate-400 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div id="listaEstiloMenu" class="space-y-2 max-h-[52vh] overflow-y-auto pr-0.5"></div>
-        </div>
-    </div>
-
     <div id="modalSeleccionarMes" style="padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 96px);" class="modal-overlay fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-end justify-center p-4 z-[42]" onclick="if(event.target===this)cerrarModalSeleccionarMes()">
         <div class="modal-content bg-slate-800/95 backdrop-blur-2xl border border-white/10 w-full max-w-sm rounded-[28px] p-5 shadow-[0_-20px_60px_-10px_rgb(var(--ac-500)/0.35)] animate-modal">
             <div class="flex justify-between items-center mb-4 border-b border-slate-700/80 pb-3">
@@ -4707,17 +4688,13 @@
                 marcar();
             }
 
-            window.abrirEstiloMenu = function () {
-                const m = document.getElementById('modalEstiloMenu'); if (!m) return;
+            window.__construirEstilos = function () {
                 construir();
-                m.classList.remove('hidden'); m.classList.add('flex');
                 // Las vistas previas con efecto necesitan medirse ya visibles
                 requestAnimationFrame(() => previas.forEach(c => { asegurarFx(c); colocar(c, false); }));
             };
-            window.cerrarEstiloMenu = function () {
-                const m = document.getElementById('modalEstiloMenu'); if (!m) return;
-                m.classList.add('hidden'); m.classList.remove('flex');
-            };
+            window.abrirEstiloMenu = function () { window.abrirTema('menu'); };
+            window.cerrarEstiloMenu = function () { window.cerrarTema(); };
             document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarEstiloMenu(); });
             aplicar(actual);
             vigilarDock();
@@ -4759,15 +4736,9 @@
                 });
                 marcarColor();
             }
-            window.abrirColores = function () {
-                const m = document.getElementById('modalColores'); if (!m) return;
-                construirColores();
-                m.classList.remove('hidden'); m.classList.add('flex');
-            };
-            window.cerrarColores = function () {
-                const m = document.getElementById('modalColores'); if (!m) return;
-                m.classList.add('hidden'); m.classList.remove('flex');
-            };
+            window.__construirColores = construirColores;
+            window.abrirColores = function () { window.abrirTema('color'); };
+            window.cerrarColores = function () { window.cerrarTema(); };
             document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarColores(); });
 
             // --- Barra de abajo y menú (+): ordenar, agregar y quitar íconos ---
@@ -4959,6 +4930,68 @@
                 document.addEventListener('pointerup', fin);
                 document.addEventListener('pointercancel', fin);
             })();
+        })();
+    </script>
+
+    <script>
+        // Texto corto junto al punto de Supabase ("Sinc" en vez de "Sincronizado")
+        (function () {
+            const corto = (estado, texto) => {
+                if (estado === 'sincronizado') return 'Sinc';
+                if (estado === 'sincronizando') return 'Sinc…';
+                if (estado === 'offline') {
+                    const t = String(texto || '');
+                    if (/config/i.test(t)) return 'Config';
+                    if (/error/i.test(t)) return 'Error';
+                    return 'Offline';
+                }
+                const t = String(texto || '').trim();
+                return t.length > 9 ? t.slice(0, 8) + '…' : (t || 'Error');
+            };
+            const base = actualizarBadgeNube;
+            actualizarBadgeNube = function (estado, texto) {
+                base(estado, texto);
+                const el = document.getElementById('cloudTextCorto');
+                if (el) el.textContent = corto(estado, texto);
+            };
+        })();
+    </script>
+
+    <script>
+        // ===== Tema: modo oscuro/claro + color + estilo del menú, todo en una ventana =====
+        (function () {
+            const modal = () => document.getElementById('modalTema');
+            function pintarModo() {
+                const claro = document.documentElement.classList.contains('modo-claro');
+                document.querySelectorAll('#temaSecModo [data-modo]').forEach(b => {
+                    const sel = (b.dataset.modo === 'claro') === claro;
+                    b.classList.toggle('bg-indigo-600', sel); b.classList.toggle('border-indigo-400', sel); b.classList.toggle('text-white', sel);
+                    b.classList.toggle('bg-slate-900/50', !sel); b.classList.toggle('border-slate-700', !sel); b.classList.toggle('text-slate-300', !sel);
+                });
+            }
+            window.fijarModoTema = function (claro) {
+                document.documentElement.classList.toggle('modo-claro', !!claro);
+                try { localStorage.setItem('deudores_tema', claro ? 'claro' : 'oscuro'); } catch (e) {}
+                pintarModo();
+            };
+            window.abrirTema = function (seccion) {
+                const m = modal(); if (!m) return;
+                m.classList.remove('hidden'); m.classList.add('flex');
+                pintarModo();
+                if (window.__construirColores) window.__construirColores();
+                if (window.__construirEstilos) window.__construirEstilos();
+                const sc = document.getElementById('temaScroll');
+                if (sc) sc.scrollTop = 0;
+                if (seccion) requestAnimationFrame(() => {
+                    const sec = document.getElementById(seccion === 'color' ? 'temaSecColor' : seccion === 'menu' ? 'temaSecMenu' : 'temaSecModo');
+                    if (sec && sc) sc.scrollTop = sec.offsetTop - sc.offsetTop;
+                });
+            };
+            window.cerrarTema = function () {
+                const m = modal(); if (!m) return;
+                m.classList.add('hidden'); m.classList.remove('flex');
+            };
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarTema(); });
         })();
     </script>
 </body>
