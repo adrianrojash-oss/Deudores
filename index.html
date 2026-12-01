@@ -614,18 +614,6 @@
                     <span class="menu-ico from-indigo-500 to-fuchsia-600"><i class="fa-solid fa-palette"></i></span>
                     <span>Tema</span>
                 </button>
-                <button onclick="accionMenu(() => abrirEstiloMenu())" class="menu-tile">
-                    <span class="menu-ico from-indigo-500 to-violet-700"><i class="fa-solid fa-palette"></i></span>
-                    <span>Estilo menú</span>
-                </button>
-                <button onclick="accionMenu(() => abrirColores())" class="menu-tile">
-                    <span class="menu-ico from-fuchsia-500 to-rose-600"><i class="fa-solid fa-fill-drip"></i></span>
-                    <span>Colores</span>
-                </button>
-                <button onclick="accionMenu(() => toggleTema())" class="menu-tile">
-                    <span class="menu-ico from-amber-400 to-slate-600"><i class="fa-solid fa-circle-half-stroke"></i></span>
-                    <span>Tema</span>
-                </button>
             </div>
         </div>
     </section>
@@ -663,7 +651,6 @@
 
 
     <!-- ETIQUETA FIJA DEL MES ACTUAL -->
-    <button id="pillMes" onclick="abrirModalSeleccionarMes()" aria-label="Cambiar mes" class="fixed left-1/2 -translate-x-1/2 z-[38] bg-slate-900/90 backdrop-blur border border-indigo-500/50 text-indigo-300 font-mono font-bold text-[11px] px-3 py-1 rounded-full shadow-lg transition active:scale-95" style="top: calc(env(safe-area-inset-top, 0px) + 6px);">--</button>
     <!-- BANNER FLOTANTE DE NOTIFICACIÓN (TOAST) -->
     <div id="toastNotificacion" style="bottom: calc(env(safe-area-inset-bottom, 0px) + 88px); width: max-content; max-width: min(92vw, 440px); white-space: normal;" class="fixed left-1/2 -translate-x-1/2 z-50 bg-emerald-800 text-white px-4 py-2.5 rounded-xl shadow-2xl border border-emerald-400/40 text-xs font-semibold flex items-center gap-2 transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none">
         <i class="fa-solid fa-circle-check text-emerald-200 text-base"></i>
