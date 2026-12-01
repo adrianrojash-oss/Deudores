@@ -286,6 +286,53 @@
         .dock[data-dock="6"] .dock-ico { transition: transform .5s cubic-bezier(.34,1.56,.64,1), background .3s, box-shadow .3s; }
         .dock[data-dock="6"] .dock-item.is-active .dock-ico { width: 48px; height: 48px; margin: -1px 0; border-radius: 9999px; transform: translateY(-26px); color: #fff; border: 4px solid var(--dock-solid); background: linear-gradient(145deg, rgb(var(--ac-400)), rgb(var(--ac-600))); box-shadow: 0 8px 22px -4px rgb(var(--ac-500) / .75), inset 0 1px 1px rgba(255,255,255,.4); }
 
+
+        /* ===== Estilos 7 al 12 (animados) ===== */
+        .dock-fx { position: absolute; pointer-events: none; z-index: 0; display: none; }
+        .dock[data-dock] .dock-item { z-index: 1; }
+        .dock-part { position: absolute; width: 5px; height: 5px; border-radius: 50%; pointer-events: none; z-index: 2; background: rgb(var(--ac-300)); box-shadow: 0 0 6px rgb(var(--ac-400)); }
+
+        /* 7 · Giro 3D */
+        .dock[data-dock="7"] .dock-ico { width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); }
+        .dock[data-dock="7"] .dock-item.is-active .dock-ico { background: linear-gradient(135deg, rgb(var(--ac-500)), rgb(var(--ac-300))); border-color: rgb(var(--ac-300) / .7); color: #fff; box-shadow: 0 0 18px rgb(var(--ac-500) / .6); animation: dockFlip .65s cubic-bezier(.3,1.35,.5,1); }
+        @keyframes dockFlip { 0% { transform: perspective(260px) rotateY(-180deg) scale(.7); } 100% { transform: perspective(260px) rotateY(0) scale(1); } }
+
+        /* 8 · Estela luminosa */
+        .dock[data-dock="8"] .dock-fx.orb { display: block; left: 0; top: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: radial-gradient(circle, #fff 0 16%, rgb(var(--ac-400)) 36%, rgb(var(--ac-500) / 0) 72%); filter: drop-shadow(0 0 10px rgb(var(--ac-400))); transform: translate(var(--fx-x, 0px), var(--fx-y, 0px)); transition: transform .5s cubic-bezier(.55,0,.15,1); }
+        .dock-fx.orb.sin-anim { transition: none !important; }
+        .dock-fx.orb::after { content: ''; position: absolute; top: 50%; right: 50%; width: 0; height: 8px; margin-top: -4px; border-radius: 8px; opacity: 0; background: linear-gradient(to left, rgb(var(--ac-400) / .9), transparent); transition: width .5s, opacity .5s; }
+        .dock-fx.orb.mov::after { width: 96px; opacity: 1; }
+        .dock-fx.orb[data-dir="l"]::after { right: auto; left: 50%; background: linear-gradient(to right, rgb(var(--ac-400) / .9), transparent); }
+        .dock[data-dock="8"] .dock-item.is-active { color: #fff; }
+
+        /* 9 · Partículas */
+        .dock[data-dock="9"] .dock-item.is-active .dock-ico { width: 44px; height: 44px; border-radius: 9999px; border: 2px solid rgb(var(--ac-300) / .7); background: rgb(var(--ac-500) / .2); box-shadow: 0 0 14px rgb(var(--ac-400) / .5); color: #fff; animation: dockPop .55s .3s cubic-bezier(.3,1.5,.5,1) backwards; }
+        @keyframes dockPop { 0% { transform: scale(.3); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+        /* 10 · Cuerda elástica */
+        .dock[data-dock="10"] .dock-fx.cuerda { display: block; left: 6px; right: 6px; top: -22px; height: 24px; }
+        .dock-fx.cuerda svg { display: block; width: 100%; height: 24px; overflow: visible; }
+        .dock[data-dock="10"] .dock-item.is-active { color: #fff; }
+        .dock[data-dock="10"] .dock-item.is-active::after, .dock[data-dock="11"] .dock-item.is-active::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 14px; height: 3px; margin-left: -7px; border-radius: 3px; background: rgb(var(--ac-400)); box-shadow: 0 0 8px rgb(var(--ac-400)); }
+
+        /* 11 · Balancín */
+        .dock[data-dock="11"] .dock-item.is-active { color: #fff; }
+        .dock[data-dock="11"] .dock-item.is-active .dock-ico { width: 44px; height: 44px; border-radius: 9999px; border: 2px solid rgb(var(--ac-300) / .6); background: rgb(var(--ac-500) / .16); }
+        .dock[data-dock="11"] .dock-item.is-active::before { content: ''; position: absolute; top: 100%; left: 50%; margin: 9px 0 0 -6px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 8px solid rgb(var(--ac-400)); filter: drop-shadow(0 0 4px rgb(var(--ac-400) / .8)); }
+
+        /* 12 · Ruleta */
+        .dock[data-dock="12"] .dock-ico { width: 44px; height: 44px; border-radius: 12px; overflow: hidden; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.06); }
+        .dock[data-dock="12"] .dock-ico i { display: inline-block; }
+        .dock[data-dock="12"] .dock-item.is-active { color: #fff; }
+        .dock[data-dock="12"] .dock-item.is-active .dock-ico { background: linear-gradient(160deg, rgb(var(--ac-600) / .55), rgb(var(--ac-900) / .6)); border: 2px solid rgb(var(--ac-400)); box-shadow: 0 0 14px rgb(var(--ac-500) / .6), inset 0 0 10px rgb(var(--ac-400) / .3); }
+        .dock[data-dock="12"] .dock-item.is-active .dock-ico i { animation: dockReel .8s cubic-bezier(.2,.9,.25,1); }
+        @keyframes dockReel { 0% { transform: translateY(-160%); filter: blur(3px); } 40% { transform: translateY(130%); filter: blur(3px); } 70% { transform: translateY(-14%); filter: blur(0); } 85% { transform: translateY(6%); } 100% { transform: translateY(0); } }
+
+        .modo-claro .dock[data-dock="7"] .dock-ico, .modo-claro .dock[data-dock="12"] .dock-ico { background: rgb(var(--ac-500) / .08); border-color: rgb(var(--ac-500) / .2); }
+        .modo-claro .dock[data-dock="7"] .dock-item.is-active, .modo-claro .dock[data-dock="8"] .dock-item.is-active, .modo-claro .dock[data-dock="9"] .dock-item.is-active, .modo-claro .dock[data-dock="12"] .dock-item.is-active { color: rgb(var(--ac-700)); }
+        .modo-claro .dock[data-dock="7"] .dock-item.is-active .dock-ico { color: #fff; }
+        @media (prefers-reduced-motion: reduce) { .dock[data-dock] .dock-item.is-active .dock-ico, .dock[data-dock] .dock-item.is-active .dock-ico i { animation: none !important; } }
+
         /* Vista previa dentro del selector */
         .dock-prev { position: relative; height: 76px; padding-top: 28px; pointer-events: none; }
         .dock-prev > div { width: 142.8%; transform: scale(.7); transform-origin: 0 0; }
@@ -4471,17 +4518,145 @@
                 { id: '3', nombre: 'Rebote' },
                 { id: '4', nombre: 'Onda neón' },
                 { id: '5', nombre: 'Foco' },
-                { id: '6', nombre: 'Botón flotante' }
+                { id: '6', nombre: 'Botón flotante' },
+                { id: '7', nombre: 'Giro 3D' },
+                { id: '8', nombre: 'Estela luminosa' },
+                { id: '9', nombre: 'Partículas' },
+                { id: '10', nombre: 'Cuerda elástica' },
+                { id: '11', nombre: 'Balancín' },
+                { id: '12', nombre: 'Ruleta' }
             ];
             const KEY = 'deudores_estilo_menu';
             const dock = () => document.querySelector('#dockNav .dock');
             const leer = () => { try { const v = localStorage.getItem(KEY); return ESTILOS.some(e => e.id === v) ? v : '0'; } catch (e) { return '0'; } };
             let actual = leer();
 
+            // ----- Efectos animados (estilos 8 al 11) -----
+            const activoDe = d => d.querySelector('.dock-item.is-active');
+            function centroIco(d, it) {
+                const ico = it.querySelector('.dock-ico') || it;
+                return { x: it.offsetLeft + ico.offsetLeft + ico.offsetWidth / 2, y: it.offsetTop + ico.offsetTop + ico.offsetHeight / 2 };
+            }
+            function asegurarFx(d) {
+                d.querySelectorAll(':scope > .dock-fx').forEach(n => n.remove());
+                const id = d.getAttribute('data-dock');
+                if (id === '8') {
+                    const o = document.createElement('div'); o.className = 'dock-fx orb'; d.appendChild(o);
+                } else if (id === '10') {
+                    const c = document.createElement('div'); c.className = 'dock-fx cuerda';
+                    c.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gradCuerda" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color: rgb(var(--ac-500))"/><stop offset="1" style="stop-color: rgb(var(--ac-300))"/></linearGradient></defs><path class="hilo" fill="none" stroke="url(#gradCuerda)" stroke-width="2" stroke-linecap="round"/><circle r="5" style="fill: rgb(var(--ac-400)); filter: drop-shadow(0 0 5px rgb(var(--ac-400)))"/></svg>';
+                    d.appendChild(c);
+                }
+            }
+            function dibujarCuerda(fx, bx, dd) {
+                const W = fx.clientWidth || 1, y0 = 12;
+                bx = Math.max(0, Math.min(W, bx));
+                let lo = 0, hi = 1;
+                for (let i = 0; i < 22; i++) { const t = (lo + hi) / 2; const xt = 2 * (1 - t) * t * bx + t * t * W; if (xt < bx) lo = t; else hi = t; }
+                const t = (lo + hi) / 2;
+                fx.querySelector('path').setAttribute('d', `M0 ${y0} Q ${bx} ${y0 + 2 * dd} ${W} ${y0}`);
+                const c = fx.querySelector('circle'); c.setAttribute('cx', bx); c.setAttribute('cy', y0 + 4 * dd * t * (1 - t));
+            }
+            function colocar(d, animar) {
+                const it = activoDe(d);
+                const orb = d.querySelector(':scope > .dock-fx.orb');
+                const cuerda = d.querySelector(':scope > .dock-fx.cuerda');
+                if (!it) { if (orb) orb.style.opacity = 0; if (cuerda) cuerda.style.opacity = 0; return; }
+                const c = centroIco(d, it);
+                if (orb) {
+                    orb.style.opacity = 1;
+                    const x0 = orb._x;
+                    if (!animar || x0 === undefined) {
+                        orb.classList.add('sin-anim');
+                        orb.style.setProperty('--fx-x', c.x + 'px'); orb.style.setProperty('--fx-y', c.y + 'px');
+                        void orb.offsetWidth; orb.classList.remove('sin-anim');
+                    } else if (Math.abs(c.x - x0) > 1) {
+                        orb.dataset.dir = c.x > x0 ? 'r' : 'l';
+                        orb.classList.add('mov');
+                        orb.style.setProperty('--fx-x', c.x + 'px'); orb.style.setProperty('--fx-y', c.y + 'px');
+                        clearTimeout(orb._t); orb._t = setTimeout(() => orb.classList.remove('mov'), 520);
+                    }
+                    orb._x = c.x;
+                }
+                if (cuerda) {
+                    cuerda.style.opacity = 1;
+                    const dest = c.x - 6;
+                    cancelAnimationFrame(cuerda._raf);
+                    if (!animar || cuerda._bx === undefined) { cuerda._bx = dest; dibujarCuerda(cuerda, dest, 0); return; }
+                    const from = cuerda._bx, t0 = performance.now();
+                    const paso = now => {
+                        const u = Math.min(1, (now - t0) / 950);
+                        const m = Math.min(1, u * 1.7);
+                        const pos = from + (dest - from) * (1 - Math.pow(1 - m, 3));
+                        dibujarCuerda(cuerda, pos, 10 * Math.exp(-u * 4.2) * Math.cos(u * 15));
+                        cuerda._bx = pos;
+                        if (u < 1) cuerda._raf = requestAnimationFrame(paso); else { cuerda._bx = dest; dibujarCuerda(cuerda, dest, 0); }
+                    };
+                    cuerda._raf = requestAnimationFrame(paso);
+                }
+            }
+            function particulas(d, prev, it) {
+                const a = centroIco(d, prev), b = centroIco(d, it);
+                for (let i = 0; i < 12; i++) {
+                    const p = document.createElement('span'); p.className = 'dock-part';
+                    p.style.left = a.x + 'px'; p.style.top = a.y + 'px'; d.appendChild(p);
+                    const rx = (Math.random() - .5) * 44, ry = (Math.random() - .5) * 44;
+                    const dx = (b.x - a.x) + (Math.random() - .5) * 18, dy = (b.y - a.y) + (Math.random() - .5) * 18;
+                    const an = p.animate([
+                        { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+                        { transform: `translate(calc(-50% + ${rx}px), calc(-50% + ${ry}px)) scale(1.2)`, opacity: 1, offset: .3 },
+                        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.3)`, opacity: 0 }
+                    ], { duration: 650 + Math.random() * 250, easing: 'cubic-bezier(.4,0,.2,1)' });
+                    an.onfinish = () => p.remove();
+                }
+            }
+            function balancin(d, it) {
+                const dir = centroIco(d, it).x < d.clientWidth / 2 ? -1 : 1;
+                const base = 'perspective(520px) rotateZ(0deg) rotateY(0deg)';
+                d.animate([
+                    { transform: base },
+                    { transform: `perspective(520px) rotateZ(${dir * 2.4}deg) rotateY(${dir * 14}deg)`, offset: .35 },
+                    { transform: `perspective(520px) rotateZ(${-dir * .8}deg) rotateY(${-dir * 4}deg)`, offset: .65 },
+                    { transform: base }
+                ], { duration: 650, easing: 'ease-out' });
+            }
+            let ultimoActivo = null, rafFx = 0;
+            function alCambiar(prev, it) {
+                const d = dock(); if (!d || !it) return;
+                const id = d.getAttribute('data-dock');
+                if (id === '8' || id === '10') colocar(d, true);
+                else if (id === '9' && prev && prev !== it) particulas(d, prev, it);
+                else if (id === '11') balancin(d, it);
+            }
+            function relevante(recs) {
+                return recs.some(r => {
+                    const t = r.target;
+                    if (t.nodeType === 1 && t.closest && t.closest('.dock-fx, .dock-part')) return false;
+                    if (r.type === 'childList') {
+                        const nodos = [...r.addedNodes, ...r.removedNodes];
+                        if (nodos.length && nodos.every(n => n.nodeType === 1 && (n.classList.contains('dock-fx') || n.classList.contains('dock-part')))) return false;
+                    }
+                    return true;
+                });
+            }
+            function vigilarDock() {
+                const d = dock(); if (!d) return;
+                ultimoActivo = activoDe(d);
+                new MutationObserver(recs => {
+                    if (!relevante(recs)) return;
+                    const it = activoDe(d);
+                    if (it !== ultimoActivo) { const prev = ultimoActivo; ultimoActivo = it; alCambiar(prev, it); }
+                    else { cancelAnimationFrame(rafFx); rafFx = requestAnimationFrame(() => { const id = d.getAttribute('data-dock'); if (id === '8' || id === '10') colocar(d, false); }); }
+                }).observe(d, { childList: true, attributes: true, subtree: true, attributeFilter: ['class', 'style'] });
+                window.addEventListener('resize', () => { const id = d.getAttribute('data-dock'); if (id === '8' || id === '10') colocar(d, false); });
+            }
+
             function aplicar(id) {
                 const d = dock(); if (!d) return;
                 d.setAttribute('data-dock', id);
                 actual = id;
+                asegurarFx(d);
+                requestAnimationFrame(() => requestAnimationFrame(() => colocar(d, false)));
             }
             function marcar() {
                 document.querySelectorAll('#listaEstiloMenu [data-estilo]').forEach(el => {
@@ -4492,11 +4667,13 @@
                     const ck = el.querySelector('.estilo-check'); if (ck) ck.classList.toggle('hidden', !sel);
                 });
             }
+            const previas = [];
             function construir() {
                 const lista = document.getElementById('listaEstiloMenu');
                 const base = dock();
                 if (!lista || !base) return;
                 lista.innerHTML = '';
+                previas.length = 0;
                 ESTILOS.forEach(e => {
                     const fila = document.createElement('div');
                     fila.setAttribute('role', 'button'); fila.tabIndex = 0;
@@ -4508,7 +4685,8 @@
                     const inner = document.createElement('div');
                     const clon = base.cloneNode(true);
                     clon.setAttribute('data-dock', e.id);
-                    clon.classList.remove('relative');
+                    clon.querySelectorAll('.dock-fx, .dock-part').forEach(n => n.remove());
+                    clon.style.position = 'relative';
                     clon.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
                     clon.querySelectorAll('[onclick]').forEach(n => n.removeAttribute('onclick'));
                     clon.querySelectorAll('button').forEach(n => n.tabIndex = -1);
@@ -4516,6 +4694,7 @@
                     items.forEach(n => n.classList.remove('is-active'));
                     if (items[1]) items[1].classList.add('is-active');
                     inner.appendChild(clon); prev.appendChild(inner); fila.appendChild(prev);
+                    previas.push(clon);
                     const elegir = () => {
                         try { localStorage.setItem(KEY, e.id); } catch (err) {}
                         aplicar(e.id); marcar();
@@ -4532,6 +4711,8 @@
                 const m = document.getElementById('modalEstiloMenu'); if (!m) return;
                 construir();
                 m.classList.remove('hidden'); m.classList.add('flex');
+                // Las vistas previas con efecto necesitan medirse ya visibles
+                requestAnimationFrame(() => previas.forEach(c => { asegurarFx(c); colocar(c, false); }));
             };
             window.cerrarEstiloMenu = function () {
                 const m = document.getElementById('modalEstiloMenu'); if (!m) return;
@@ -4539,6 +4720,7 @@
             };
             document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarEstiloMenu(); });
             aplicar(actual);
+            vigilarDock();
         })();
     </script>
 
