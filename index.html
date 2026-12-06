@@ -2320,7 +2320,6 @@
                 overlay.classList.add('is-open');
                 fab.classList.add('is-open');
                 fab.setAttribute('aria-expanded', 'true');
-                if (navigator.vibrate) navigator.vibrate(8);
             };
             window.cerrarMenuAcciones = function () {
                 const _listaD = document.getElementById('modalListaDeudores'); if (_listaD && !_listaD.classList.contains('hidden')) cerrarListaDeudores(); const _selMes = document.getElementById('modalSeleccionarMes'); if (_selMes && !_selMes.classList.contains('hidden')) cerrarModalSeleccionarMes();
@@ -4981,6 +4980,19 @@
                 m.classList.add('hidden'); m.classList.remove('flex');
             };
             document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarTema(); });
+        })();
+    </script>
+
+    <script>
+        // ===== Vibración leve al tocar los menús (barra inferior, botón + y acciones rápidas) =====
+        (function () {
+            const SELECTOR = '#dockNav .dock-item, #dockNav .dock-fab, #menuSheet .menu-tile';
+            document.addEventListener('click', function (e) {
+                // En modo edición del menú (arrastrar íconos) no vibra al tocar
+                if (document.body.classList.contains('editando-menu')) return;
+                if (!e.target.closest || !e.target.closest(SELECTOR)) return;
+                if (navigator.vibrate) { try { navigator.vibrate(10); } catch (err) {} }
+            }, true);
         })();
     </script>
 </body>
