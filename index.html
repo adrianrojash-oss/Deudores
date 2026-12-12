@@ -167,6 +167,9 @@
         @media (prefers-reduced-motion: reduce) { .mes-entra-der, .mes-entra-izq { animation: none; } }
         /* Igual que TAG: el gesto lateral solo cambia de mes, nunca desplaza la página */
         html, body { overscroll-behavior-x: none; overflow-x: hidden; max-width: 100%; }
+        @supports (overflow: clip) { html, body { overflow-x: clip; } }
+        /* Cabecera siempre fija arriba */
+        body > header { position: sticky !important; top: 0 !important; z-index: 30; }
         #contenedorDeudores { overflow-x: visible; }
         :has(> #contenedorDeudores) { overflow-x: clip; }
         /* Banner: aparece y desaparece desvanecido (sin deslizarse) */
@@ -2436,6 +2439,8 @@
                 .sort();
             if (claves.length === 0) { irAMesActual(); return; }
             const k = claves[claves.length - 1];
+            const [yb, mb] = k.split('-').map(Number);
+            mostrarToast(`Último mes con datos: ${MESES_NOMBRES[mb - 1]} ${yb}`, { deshacer: false });
             if (k === claveMesActual) return;
             const [y, m] = k.split('-').map(Number);
             anioActual = y;
