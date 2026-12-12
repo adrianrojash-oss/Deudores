@@ -489,19 +489,19 @@
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
-                <div class="flex items-center gap-1.5 w-full sm:w-auto sm:shrink-0">
+                <div class="flex items-center gap-1.5 w-full min-w-0 sm:w-auto sm:shrink-0">
                     <span class="text-xs text-slate-400 hidden sm:inline">Filtrar:</span>
                     <button id="btnDesplegarTodos" onclick="toggleDesplegarTodos()" title="Desplegar todos" class="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 rounded-lg px-2 py-1.5 text-xs transition"><i class="fa-solid fa-angles-down text-xs"></i></button>
-                    <button id="btnFiltroCuotas" onclick="abrirFiltroCuotas()" title="Filtrar por cuotas" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-lg px-2.5 py-1.5 flex items-center gap-2 max-w-[160px] transition hover:border-indigo-500"><i class="fa-solid fa-filter text-[10px] text-indigo-400"></i><span id="txtFiltroCuotas" class="truncate">Todas las cuotas</span></button>
+                    <button id="btnFiltroCuotas" onclick="abrirFiltroCuotas()" title="Filtrar por cuotas" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-lg px-2.5 py-1.5 flex items-center gap-2 min-w-0 shrink max-w-[160px] transition hover:border-indigo-500"><i class="fa-solid fa-filter text-[10px] text-indigo-400"></i><span id="txtFiltroCuotas" class="truncate">Todas las cuotas</span></button>
                     <button id="btnVerTodo" onclick="limpiarTodosFiltros(); renderizar();" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg px-2.5 py-1.5 text-xs flex items-center gap-1.5 transition"><i class="fa-solid fa-rotate-left text-[10px]"></i> Ver todo</button>
-                    <button id="btnFiltroDeudor" onclick="abrirListaDeudores()" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-lg px-2.5 py-1.5 flex items-center gap-2 max-w-[180px] sm:max-w-[240px] transition hover:border-indigo-500"><span id="txtFiltroDeudor" class="truncate">Todos los deudores</span><i class="fa-solid fa-chevron-down text-[10px] text-slate-500"></i></button>
+                    <button id="btnFiltroDeudor" onclick="abrirListaDeudores()" class="bg-slate-900 border border-slate-700 text-xs text-slate-200 rounded-lg px-2.5 py-1.5 flex items-center gap-2 min-w-0 shrink max-w-[180px] sm:max-w-[240px] transition hover:border-indigo-500"><span id="txtFiltroDeudor" class="truncate">Todos los deudores</span><i class="fa-solid fa-chevron-down text-[10px] text-slate-500"></i></button>
                     <select id="filtroDeudor" onchange="cambiarFiltroDeudor();" class="hidden">
                         <option value="todos">Todos los deudores</option>
                     </select>
 
-                    <button id="btnLimpiarTodosFiltros" onclick="limpiarTodosFiltros()" class="hidden bg-slate-700 hover:bg-slate-600 text-slate-200 border border-slate-600 px-2.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1.5 shadow-sm" title="Restablecer todos los filtros y búsquedas">
+                    <button id="btnLimpiarTodosFiltros" onclick="limpiarTodosFiltros()" class="hidden bg-slate-700 hover:bg-slate-600 text-slate-200 border border-slate-600 px-2.5 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1.5 shadow-sm shrink-0" title="Restablecer todos los filtros y búsquedas">
                         <i class="fa-solid fa-filter-circle-xmark text-indigo-400"></i>
-                        <span>Borrar Filtros</span>
+                        <span class="hidden sm:inline">Borrar Filtros</span>
                     </button>
                 </div>
             </div>
@@ -1023,6 +1023,10 @@
             contenedor.innerHTML = "";
 
             let deudoresMostrados = 0;
+            // Al buscar: los deudores encontrados salen desplegados
+            const autoAbrir = busqueda !== '' && window._busqAuto !== busqueda;
+            if (busqueda === '' && window._busqAuto) { window.deudoresAbiertos.clear(); window._busqAuto = ''; }
+            if (autoAbrir) window.deudoresAbiertos.clear();
 
             datosDeudores.forEach(d => {
                 if (filtroDeudorVal !== 'todos' && d.id !== filtroDeudorVal) return;
@@ -1064,6 +1068,7 @@
 
                 if (coincideTexto && coincideEstadoDeudor && (itemsProcesados.length > 0 || (busqueda === '' && filtroEstado === 'todos'))) {
                     deudoresMostrados++;
+                    if (autoAbrir) window.deudoresAbiertos.add(d.id);
 
                     let itemsHtml = itemsProcesados.map(item => {
                         let badgeCuota = '';
@@ -1152,6 +1157,7 @@
                 }
             });
 
+            if (autoAbrir) window._busqAuto = busqueda;
             if (deudoresMostrados === 0) {
                 emptyState.classList.remove('hidden');
                 const mesVacio = !datosDeudores.some(d => (d.items || []).length);
