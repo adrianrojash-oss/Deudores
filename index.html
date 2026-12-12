@@ -175,7 +175,7 @@
         #contenedorDeudores { touch-action: pan-y; }
         /* El menú de abajo va en su propia capa para que no parpadee ni desaparezca al deslizar */
         #dockNav { transform: translateZ(0); -webkit-transform: translateZ(0); isolation: isolate; }
-        body.deslizando-mes #dockNav .dock { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: rgba(30,41,59,.96) !important; }
+        #dockNav.deslizando-mes .dock { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background-color: rgba(30,41,59,.96) !important; }
         .tab-est { padding: 6px 4px; border-radius: 8px; font-size: 11px; font-weight: 600; color: #94a3b8; transition: all .2s; }
         .tab-est.is-on { background: rgb(var(--ac-500)); color: #fff; box-shadow: 0 4px 10px -3px rgb(var(--ac-400) / .55); }
         .btn-mini { display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:8px; background:rgba(15,23,42,.6); border:1px solid #334155; color:#94a3b8; font-size:12px; transition:all .15s; }
@@ -1020,7 +1020,7 @@
             const emptyState = document.getElementById('emptyState');
 
             if (!contenedor) return;
-            contenedor.innerHTML = "";
+            let htmlTarjetas = '';
 
             let deudoresMostrados = 0;
             // Al buscar: los deudores encontrados salen desplegados
@@ -1124,7 +1124,7 @@
                     const faltaDeudor = d.pagado ? 0 : Math.max(0, subtotalDeudor - abonadoDeudor);
                     const barraDeudor = '';
 
-                    contenedor.innerHTML += `
+                    htmlTarjetas += `
                         <div data-deudor-id="${d.id}" class="${window.deudoresAbiertos.has(d.id) ? 'lg:col-span-2 bg-slate-800 border-indigo-500/35 ring-1 ring-indigo-500/15 shadow-indigo-950/20' : 'bg-slate-800 border-slate-700/80'} border rounded-2xl p-2.5 shadow-lg flex flex-col justify-between transition-all duration-200">
                             <div role="button" tabindex="0" onclick="toggleDetalleDeudor('${d.id}')" aria-expanded="${window.deudoresAbiertos.has(d.id)}" class="w-full flex items-center justify-between gap-3 text-left rounded-xl px-2 py-2 transition ${window.deudoresAbiertos.has(d.id) ? 'bg-slate-700/60' : 'hover:bg-slate-700/50'}">
                                 <span class="flex items-center gap-2 min-w-0">
@@ -1158,6 +1158,7 @@
             });
 
             if (autoAbrir) window._busqAuto = busqueda;
+            contenedor.innerHTML = htmlTarjetas;
             if (deudoresMostrados === 0) {
                 emptyState.classList.remove('hidden');
                 const mesVacio = !datosDeudores.some(d => (d.items || []).length);
@@ -2952,17 +2953,23 @@
             void cont.offsetWidth; // reiniciar la animación
             cont.classList.add(dir === 'der' ? 'mes-entra-der' : 'mes-entra-izq');
         }
-        function cambiarMesPorGesto(delta) {
+        function cambiarMesPorGesto(delta, sinAnim) {
             let idx = mesActualIndex + delta;
             let anio = anioActual;
             if (idx > 11) { idx = 0; anio++; }
             if (idx < 0) { idx = 11; anio--; }
             anioSeleccionModal = anio;
-            seleccionarMesDesdeModal(idx);
-            animarCambioMes(delta > 0 ? 'der' : 'izq');
+            // Cambio liviano: solo mostrar el otro mes. No sube nada a la nube ni dibuja dos veces.
+            historialMeses[claveMesActual] = datosDeudores;
+            mesActualIndex = idx; anioActual = anio;
+            claveMesActual = obtenerClaveMes(anioActual, mesActualIndex);
+            const nuevo = !historialMeses[claveMesActual];
+            cargarDatosMesActual();
+            try { localStorage.setItem('deudores_v8_clave_actual', claveMesActual); } catch (e) {}
+            if (!sinAnim) animarCambioMes(delta > 0 ? 'der' : 'izq');
             window.ignorarToquesHasta = Date.now() + 500;
             // La navegación no es un cambio de datos: no debe activar "Deshacer"
-            estadoBase = JSON.stringify(historialMeses);
+            if (nuevo) setTimeout(() => { estadoBase = JSON.stringify(historialMeses); }, 300);
             mostrarToast(`${MESES_NOMBRES[idx]} ${anio}`, { deshacer: false });
         }
         (function () {
@@ -2970,6 +2977,10 @@
             // sale hacia un lado y el mes nuevo entra desde el otro
             let x0 = 0, y0 = 0, ignorar = false, arrastrando = false, ocupado = false;
             const cont = () => document.getElementById('contenedorDeudores');
+            window.marcarDeslizando = on => {
+                const d = document.getElementById('dockNav'); if (d) d.classList.toggle('deslizando-mes', on);
+                const c = cont(); if (c) c.style.willChange = on ? 'transform, opacity' : '';
+            };
             const hayModalAbierto = () =>
                 [...document.querySelectorAll('.modal-overlay')].some(m => !m.classList.contains('hidden'));
             const fixScroll = () => {
@@ -2982,18 +2993,18 @@
                 const w = cont(); if (!w) return;
                 w.style.transition = 'transform .18s cubic-bezier(.22,1,.36,1), opacity .18s ease';
                 w.style.transform = ''; w.style.opacity = '';
-                setTimeout(() => { if (!ocupado) { w.style.transition = ''; document.body.classList.remove('deslizando-mes'); } }, 200);
+                setTimeout(() => { if (!ocupado) { w.style.transition = ''; marcarDeslizando(false); } }, 200);
             };
             const deslizarMes = delta => {
                 const w = cont();
-                if (!w || reducido()) { cambiarMesPorGesto(delta); document.body.classList.remove('deslizando-mes'); return; }
+                if (!w || reducido()) { cambiarMesPorGesto(delta); marcarDeslizando(false); return; }
                 ocupado = true;
                 const s = delta > 0 ? -1 : 1;
                 w.style.transition = 'transform .1s ease-in, opacity .1s ease-in';
                 w.style.transform = 'translate3d(' + (s * 56) + 'px,0,0)';
                 w.style.opacity = '0';
                 setTimeout(() => {
-                    cambiarMesPorGesto(delta);
+                    cambiarMesPorGesto(delta, true);
                     const n = cont() || w;
                     n.classList.remove('mes-entra-der', 'mes-entra-izq');
                     n.style.transition = 'none';
@@ -3003,7 +3014,7 @@
                     n.style.transition = 'transform .22s cubic-bezier(.22,1,.36,1), opacity .2s ease-out';
                     n.style.transform = 'translate3d(0,0,0)';
                     n.style.opacity = '1';
-                    setTimeout(() => { n.style.transition = ''; n.style.transform = ''; n.style.opacity = ''; ocupado = false; document.body.classList.remove('deslizando-mes'); }, 230);
+                    setTimeout(() => { n.style.transition = ''; n.style.transform = ''; n.style.opacity = ''; ocupado = false; marcarDeslizando(false); }, 230);
                 }, 100);
             };
             document.addEventListener('touchstart', e => {
@@ -3018,7 +3029,7 @@
                 if (!w || ignorar || ocupado || x0 === 0 || hayModalAbierto()) return;
                 const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
                 if (!arrastrando) {
-                    if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.6) { arrastrando = true; document.body.classList.add('deslizando-mes'); } else return;
+                    if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.6) { arrastrando = true; marcarDeslizando(true); } else return;
                 }
                 const off = Math.max(-72, Math.min(72, dx * 0.4));
                 w.style.transition = 'none';
@@ -3809,6 +3820,7 @@
                 if (navigator.vibrate) navigator.vibrate(15);
                 grabY = y - fila.getBoundingClientRect().top;
                 fila.classList.add('item-arrastrando');
+                document.addEventListener('touchmove', bloquearScroll, { passive: false });
                 ultY = y;
                 clearInterval(scrollInt);
                 scrollInt = setInterval(() => {
@@ -3822,6 +3834,7 @@
 
             function terminar() {
                 clearInterval(scrollInt); scrollInt = null;
+                document.removeEventListener('touchmove', bloquearScroll, { passive: false });
                 if (!arrastrando || !fila) { arrastrando = false; return; }
                 arrastrando = false;
                 suprimir = true; setTimeout(() => { suprimir = false; }, 350);
@@ -3862,9 +3875,11 @@
             }, { passive: true });
             document.addEventListener('touchmove', e => {
                 const p = e.touches[0];
-                if (arrastrando) { e.preventDefault(); ultY = p.clientY; ajustar(p.clientY); return; }
+                if (arrastrando) { ultY = p.clientY; ajustar(p.clientY); return; }
                 if (timer && (Math.abs(p.clientX - x0) > 10 || Math.abs(p.clientY - y0) > 10)) cancelar();
-            }, { passive: false });
+            }, { passive: true });
+            // Solo mientras se arrastra una fila se bloquea el scroll (así el resto del tiempo el deslizar va fluido)
+            const bloquearScroll = e => { if (arrastrando && e.cancelable) e.preventDefault(); };
             const finToque = () => { ultToque = Date.now(); cancelar(); terminar(); };
             document.addEventListener('touchend', finToque, { passive: true });
             document.addEventListener('touchcancel', finToque, { passive: true });
