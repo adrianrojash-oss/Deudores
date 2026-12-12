@@ -2976,7 +2976,8 @@
             // Mismo efecto que la app TAG: la lista acompaña al dedo (con resistencia),
             // sale hacia un lado y el mes nuevo entra desde el otro
             let x0 = 0, y0 = 0, ignorar = false, arrastrando = false, ocupado = false;
-            const cont = () => document.getElementById('contenedorDeudores');
+            // Se mueve toda la vista (búsqueda, barra de pagados y lista), no solo la lista
+            const cont = () => document.getElementById('vistaDeudores') || document.getElementById('contenedorDeudores');
             window.marcarDeslizando = on => {
                 const d = document.getElementById('dockNav'); if (d) d.classList.toggle('deslizando-mes', on);
                 const c = cont(); if (c) c.style.willChange = on ? 'transform, opacity' : '';
