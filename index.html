@@ -1431,6 +1431,7 @@
                             deudor.pagado = false;
                             deudor.abonos = [];
                             deudor.items.forEach(item => {
+                                item.pagado = false;
                                 // Las cuotas en 0 (futuras) se quedan en 0 al crear el nuevo mes
                                 if (item.cuotaTot && item.cuotaTot > 0 && item.cuotaAct !== 0) {
                                     if (item.cuotaAct === null || item.cuotaAct === undefined) {
@@ -1627,7 +1628,7 @@
 
             const copia = JSON.parse(JSON.stringify(historialMeses[claveOrigen]));
             if (reiniciarPagado) {
-                copia.forEach(d => { d.pagado = false; d.abonos = []; });
+                copia.forEach(d => { d.pagado = false; d.abonos = []; (d.items || []).forEach(it => { it.pagado = false; }); });
             }
 
             datosDeudores = copia;
