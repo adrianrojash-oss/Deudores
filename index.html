@@ -397,6 +397,12 @@
         .badge-edit.agregar { background: #10b981; }
         body.dock-lleno .badge-edit.agregar { opacity: .3; }
         @media (prefers-reduced-motion: reduce) { .editando-menu #menuSheet .menu-tile, .editando-menu #dockNav .dock-item { animation: none; } }
+        /* Esqueleto de carga */
+        .sk{position:relative;overflow:hidden;background:rgba(51,65,85,.55);border-radius:.5rem}
+        .sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(148,163,184,.18),transparent);animation:skBrillo 1.3s infinite}
+        @keyframes skBrillo{100%{transform:translateX(100%)}}
+        .sk-card{background:rgba(30,41,59,.6);border:1px solid rgba(51,65,85,.6);border-radius:1rem;padding:.9rem}
+        body.app-cargando #barraMarcado span{color:transparent!important;background:rgba(51,65,85,.55);border-radius:.35rem}
 </style>
     <script>if(localStorage.getItem("deudores_tema")==="claro")document.documentElement.classList.add("modo-claro");</script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Crect x='12' y='20' width='40' height='26' rx='6' fill='%23e0e7ff'/%3E%3Crect x='12' y='16' width='30' height='8' rx='4' fill='%23c7d2fe'/%3E%3Ccircle cx='44' cy='33' r='3.5' fill='%234f46e5'/%3E%3C/svg%3E">
@@ -409,7 +415,7 @@
 #emptyState.vacio-grande p{font-size:.85rem;color:#fde68a;opacity:.85;margin-top:.5rem}
 </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen font-sans antialiased pb-36 sm:pb-32 selection:bg-indigo-500 selection:text-white relative">
+<body class="app-cargando bg-slate-900 text-slate-100 min-h-screen font-sans antialiased pb-36 sm:pb-32 selection:bg-indigo-500 selection:text-white relative">
 
     <header class="sticky top-0 bg-slate-800/95 border-b border-slate-700/80 z-30 shadow-lg" style="padding-top: env(safe-area-inset-top, 0px);">
         <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 flex flex-col gap-3">
@@ -526,6 +532,11 @@
             </div>
             <div id="resumenBusqueda" class="hidden text-[11px] text-slate-400 px-1"></div>
             <div id="contenedorDeudores" class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
+                <div class="sk-card"><div style="display:flex;align-items:center;gap:.75rem"><div class="sk" style="width:2.5rem;height:2.5rem;border-radius:9999px"></div><div style="flex:1"><div class="sk" style="height:.8rem;width:55%;margin-bottom:.45rem"></div><div class="sk" style="height:.6rem;width:35%"></div></div><div class="sk" style="height:1rem;width:4.5rem"></div></div></div>
+                <div class="sk-card"><div style="display:flex;align-items:center;gap:.75rem"><div class="sk" style="width:2.5rem;height:2.5rem;border-radius:9999px"></div><div style="flex:1"><div class="sk" style="height:.8rem;width:55%;margin-bottom:.45rem"></div><div class="sk" style="height:.6rem;width:35%"></div></div><div class="sk" style="height:1rem;width:4.5rem"></div></div></div>
+                <div class="sk-card"><div style="display:flex;align-items:center;gap:.75rem"><div class="sk" style="width:2.5rem;height:2.5rem;border-radius:9999px"></div><div style="flex:1"><div class="sk" style="height:.8rem;width:55%;margin-bottom:.45rem"></div><div class="sk" style="height:.6rem;width:35%"></div></div><div class="sk" style="height:1rem;width:4.5rem"></div></div></div>
+                <div class="sk-card"><div style="display:flex;align-items:center;gap:.75rem"><div class="sk" style="width:2.5rem;height:2.5rem;border-radius:9999px"></div><div style="flex:1"><div class="sk" style="height:.8rem;width:55%;margin-bottom:.45rem"></div><div class="sk" style="height:.6rem;width:35%"></div></div><div class="sk" style="height:1rem;width:4.5rem"></div></div></div>
+                <div class="sk-card"><div style="display:flex;align-items:center;gap:.75rem"><div class="sk" style="width:2.5rem;height:2.5rem;border-radius:9999px"></div><div style="flex:1"><div class="sk" style="height:.8rem;width:55%;margin-bottom:.45rem"></div><div class="sk" style="height:.6rem;width:35%"></div></div><div class="sk" style="height:1rem;width:4.5rem"></div></div></div>
             </div>
 
             <div id="emptyState" class="hidden text-center py-12 bg-slate-800/30 border border-dashed border-slate-700 rounded-2xl px-4">
@@ -1162,6 +1173,7 @@
 
             if (autoAbrir) window._busqAuto = busqueda;
             contenedor.innerHTML = htmlTarjetas;
+            document.body.classList.remove('app-cargando');
             if (deudoresMostrados === 0) {
                 emptyState.classList.remove('hidden');
                 const mesVacio = !datosDeudores.some(d => (d.items || []).length);
