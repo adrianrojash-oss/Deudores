@@ -397,11 +397,9 @@
         .badge-edit.agregar { background: #10b981; }
         body.dock-lleno .badge-edit.agregar { opacity: .3; }
         @media (prefers-reduced-motion: reduce) { .editando-menu #menuSheet .menu-tile, .editando-menu #dockNav .dock-item { animation: none; } }
-        /* Esqueleto de carga */
-        .sk{position:relative;overflow:hidden;background:rgba(51,65,85,.55);border-radius:.5rem}
-        .sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(148,163,184,.18),transparent);animation:skBrillo 1.3s infinite}
-        @keyframes skBrillo{100%{transform:translateX(100%)}}
-        .sk-card{background:rgba(30,41,59,.6);border:1px solid rgba(51,65,85,.6);border-radius:1rem;padding:.9rem}
+        /* Esqueleto de carga: misma tarjeta real con el texto oculto y brillo */
+        .skt{color:transparent!important;border-radius:.35rem;background:linear-gradient(90deg,rgba(71,85,105,.55) 25%,rgba(100,116,139,.75) 50%,rgba(71,85,105,.55) 75%)!important;background-size:200% 100%!important;animation:skBrillo 1.3s linear infinite}
+        @keyframes skBrillo{0%{background-position:200% 0}100%{background-position:-200% 0}}
         body.app-cargando #barraMarcado span{color:transparent!important;background:rgba(51,65,85,.55);border-radius:.35rem}
 </style>
     <script>if(localStorage.getItem("deudores_tema")==="claro")document.documentElement.classList.add("modo-claro");</script>
@@ -532,12 +530,11 @@
             </div>
             <div id="resumenBusqueda" class="hidden text-[11px] text-slate-400 px-1"></div>
             <div id="contenedorDeudores" class="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
-                <div class="sk-card"><div style="display:flex;align-items:center;gap:.75rem"><div class="sk" style="width:2.5rem;height:2.5rem;border-radius:9999px"></div><div style="flex:1"><div class="sk" style="height:.8rem;width:55%;margin-bottom:.45rem"></div><div class="sk" style="height:.6rem;width:35%"></div></div><div class="sk" style="height:1rem;width:4.5rem"></div></div></div>
-                <div class="sk-card"><div style="display:flex;align-items:center;gap:.75rem"><div class="sk" style="width:2.5rem;height:2.5rem;border-radius:9999px"></div><div style="flex:1"><div class="sk" style="height:.8rem;width:55%;margin-bottom:.45rem"></div><div class="sk" style="height:.6rem;width:35%"></div></div><div class="sk" style="height:1rem;width:4.5rem"></div></div></div>
-                <div class="sk-card"><div style="display:flex;align-items:center;gap:.75rem"><div class="sk" style="width:2.5rem;height:2.5rem;border-radius:9999px"></div><div style="flex:1"><div class="sk" style="height:.8rem;width:55%;margin-bottom:.45rem"></div><div class="sk" style="height:.6rem;width:35%"></div></div><div class="sk" style="height:1rem;width:4.5rem"></div></div></div>
-                <div class="sk-card"><div style="display:flex;align-items:center;gap:.75rem"><div class="sk" style="width:2.5rem;height:2.5rem;border-radius:9999px"></div><div style="flex:1"><div class="sk" style="height:.8rem;width:55%;margin-bottom:.45rem"></div><div class="sk" style="height:.6rem;width:35%"></div></div><div class="sk" style="height:1rem;width:4.5rem"></div></div></div>
-                <div class="sk-card"><div style="display:flex;align-items:center;gap:.75rem"><div class="sk" style="width:2.5rem;height:2.5rem;border-radius:9999px"></div><div style="flex:1"><div class="sk" style="height:.8rem;width:55%;margin-bottom:.45rem"></div><div class="sk" style="height:.6rem;width:35%"></div></div><div class="sk" style="height:1rem;width:4.5rem"></div></div></div>
             </div>
+            <script>
+            (function(){var c=document.getElementById('contenedorDeudores');var L=[];try{L=JSON.parse(localStorage.getItem('deudores_sk')||'[]')}catch(e){}if(!L.length)L=[10,6,12,8,9];
+            c.innerHTML=L.map(function(n){var t='X'.repeat(Math.max(3,Math.min(n,22)));return '<div class="bg-slate-800 border border-slate-700/80 rounded-2xl p-2.5 shadow-lg flex flex-col justify-between"><div class="w-full flex items-center justify-between gap-3 text-left rounded-xl px-2 py-2"><span class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-user text-sm shrink-0 skt"></i><span class="font-black text-sm uppercase tracking-wide truncate skt">'+t+'</span></span><span class="flex items-center gap-1.5 shrink-0"><i class="fa-solid fa-chevron-down text-xs ml-1 skt"></i></span></div></div>'}).join('');})();
+            </script>
 
             <div id="emptyState" class="hidden text-center py-12 bg-slate-800/30 border border-dashed border-slate-700 rounded-2xl px-4">
                 <i class="fa-solid fa-folder-open text-3xl text-slate-600 mb-2"></i>
@@ -1174,6 +1171,7 @@
             if (autoAbrir) window._busqAuto = busqueda;
             contenedor.innerHTML = htmlTarjetas;
             document.body.classList.remove('app-cargando');
+            if (busqueda === '' && filtroDeudorVal === 'todos') { try { localStorage.setItem('deudores_sk', JSON.stringify(datosDeudores.map(d => (d.nombre || '').length))); } catch (e) {} }
             if (deudoresMostrados === 0) {
                 emptyState.classList.remove('hidden');
                 const mesVacio = !datosDeudores.some(d => (d.items || []).length);
